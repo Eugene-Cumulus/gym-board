@@ -147,6 +147,10 @@ button {
   flex-shrink: 0;
 }
 
+.top-bar > * {
+  transition: opacity 0.25s ease;
+}
+
 .top-bar::after {
   content: '';
   position: absolute;
@@ -159,6 +163,21 @@ button {
   transform-origin: bottom;
   pointer-events: none;
   z-index: 10;
+  transition: opacity 0.25s ease;
+}
+
+/* 3-Second Idle Auto-Hide for Top Menu Bar & Pane Controls */
+body.ui-idle-hidden .top-bar > *,
+body.ui-idle-hidden .top-bar::after {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.ui-idle-hidden .pane-bar,
+body.ui-idle-hidden .pane-bar *,
+body.ui-idle-hidden .board-tap-hint {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .top-bar-left,
@@ -617,6 +636,7 @@ button {
   justify-content: space-between;
   gap: 6px;
   pointer-events: none;
+  transition: opacity 0.28s ease;
 }
 
 .pane-label-pill {
@@ -1202,6 +1222,7 @@ button {
   letter-spacing: 0.06em;
   color: rgba(255, 255, 255, 0.32);
   pointer-events: none;
+  transition: opacity 0.28s ease;
 }
 
 /* ==========================================================================
@@ -1495,11 +1516,50 @@ button {
   transform: scale(1.04);
 }
 
-/* 5 Preset Slots Inside Board Editor Modal */
+/* Up to 10 Wrapped Preset Slots Inside Board Editor Modal */
+.preset-strip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.preset-strip-header > span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.text-danger-btn {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--neon-red);
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: rgba(255, 59, 48, 0.12);
+  border: 1px solid rgba(255, 59, 48, 0.35);
+}
+
+.text-danger-btn:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
 .modal-preset-slots {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
+}
+
+.slot-btn.slot-add-btn {
+  border-style: dashed;
+  border-color: rgba(57, 255, 20, 0.55);
+  color: var(--neon-green);
+  background: rgba(57, 255, 20, 0.06);
+}
+
+.slot-btn.slot-add-btn .slot-label {
+  color: var(--neon-green);
 }
 
 .slot-btn {

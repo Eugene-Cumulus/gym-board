@@ -3,6 +3,8 @@
 
   const STORAGE_KEY_V2 = 'gymBoardTimerState_v2';
   const STORAGE_KEY_V1 = 'gymBoardTimerState_v1';
+  const MAX_PRESETS = 10;
+  const IDLE_HIDE_MS = 3000;
   const I18N = window.GymI18n;
 
   function t(key, vars) {
@@ -730,9 +732,9 @@
       merged.panes = defaults.panes;
     }
 
-    if (Array.isArray(parsed.presets) && parsed.presets.length >= 5) {
-      merged.presets = parsed.presets.slice(0, 5).map((p, idx) =>
-        normalizeBoardPreset(p, defaults.presets[idx])
+    if (Array.isArray(parsed.presets) && parsed.presets.length >= 1) {
+      merged.presets = parsed.presets.slice(0, MAX_PRESETS).map((p, idx) =>
+        normalizeBoardPreset(p, defaults.presets[idx % defaults.presets.length])
       );
     } else {
       merged.presets = defaults.presets;
@@ -848,6 +850,8 @@
     // Board Preset Selector & Editor Modal
     boardEditorModal: document.getElementById('boardEditorModal'),
     boardEditorTitle: document.getElementById('boardEditorTitle'),
+    presetCountLabel: document.getElementById('presetCountLabel'),
+    deletePresetBtn: document.getElementById('deletePresetBtn'),
     modalPresetSlots: document.getElementById('modalPresetSlots'),
     saveToPresetSlotToggle: document.getElementById('saveToPresetSlotToggle'),
     editSlotLabel: document.getElementById('editSlotLabel'),
@@ -1705,14 +1709,41 @@
   }
 
   /* ==========================================================================
+     3-Second Idle Auto-Hide Controller (Top Menu Bar & Pane Corner Controls)
+     ========================================================================== */
+  let idleChromeTimer = null;
+
+  function isAnyModalOpen() {
+    return !el.paneConfigModal.hidden || !el.boardEditorModal.hidden || !el.settingsModal.hidden;
+  }
+
+  function resetIdleChromeTimer() {
+    document.body.classList.remove('ui-idle-hidden');
+    clearTimeout(idleChromeTimer);
+    if (isAnyModalOpen()) return;
+    idleChromeTimer = setTimeout(() => {
+      if (!isAnyModalOpen()) {
+        document.body.classList.add('ui-idle-hidden');
+      }
+    }, IDLE_HIDE_MS);
+  }
+
+  ['pointerdown', 'touchstart', 'keydown'].forEach((evtName) => {
+    document.addEventListener(evtName, resetIdleChromeTimer, { passive: true });
+  });
+
+  /* ==========================================================================
      Modals Helpers
      ========================================================================== */
   function openModal(modalEl) {
     modalEl.hidden = false;
+    document.body.classList.remove('ui-idle-hidden');
+    clearTimeout(idleChromeTimer);
   }
 
   function closeModal(modalEl) {
     modalEl.hidden = true;
+    resetIdleChromeTimer();
   }
 
   document.querySelectorAll('[data-close-modal]').forEach((btn) => {
@@ -2059,9 +2090,20 @@
 
   function renderModalPresetSlots() {
     const pane = state.panes[editingBoardPaneIndex];
-    const selectedSlotIdx = Number.isInteger(pane.boardPresetIndex) ? pane.boardPresetIndex : 0;
+    const selectedSlotIdx = Math.max(
+      0,
+      Math.min(state.presets.length - 1, Number.isInteger(pane.boardPresetIndex) ? pane.boardPresetIndex : 0)
+    );
+    pane.boardPresetIndex = selectedSlotIdx;
 
-    el.modalPresetSlots.innerHTML = state.presets
+    if (el.presetCountLabel) {
+      el.presetCountLabel.textContent = t('presetSelectHint', { count: state.presets.length });
+    }
+    if (el.deletePresetBtn) {
+      el.deletePresetBtn.disabled = state.presets.length <= 1;
+    }
+
+    const slotsHtml = state.presets
       .map((item, idx) => {
         const isActive = idx === selectedSlotIdx;
         const slotColor = ACCENT_HEX[item.accent] || ACCENT_HEX.amber;
@@ -2075,13 +2117,29 @@
             style="--slot-color:${slotColor}; color:${slotColor};"
           >
             <span class="slot-icon">${renderPresetVisualHTML(item)}</span>
-            <span class="slot-label">${escapeHTML(item.slotLabel || `슬롯 ${idx + 1}`)}</span>
+            <span class="slot-label">${escapeHTML(item.slotLabel || t('newPresetLabel', { n: idx + 1 }))}</span>
           </button>
         `;
       })
       .join('');
 
-    el.modalPresetSlots.querySelectorAll('.slot-btn').forEach((btn) => {
+    const addBtnHtml =
+      state.presets.length < MAX_PRESETS
+        ? `
+          <button
+            id="addPresetSlotBtn"
+            class="slot-btn slot-add-btn"
+            type="button"
+          >
+            <span class="slot-icon">＋</span>
+            <span class="slot-label">${escapeHTML(t('addPresetBtn'))}</span>
+          </button>
+        `
+        : '';
+
+    el.modalPresetSlots.innerHTML = slotsHtml + addBtnHtml;
+
+    el.modalPresetSlots.querySelectorAll('[data-slot-index]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.dataset.slotIndex);
         const targetPane = state.panes[editingBoardPaneIndex];
@@ -2092,6 +2150,68 @@
         renderModalPresetSlots();
         renderPaneGrid();
       });
+    });
+
+    const addBtn = document.getElementById('addPresetSlotBtn');
+    if (addBtn) {
+      addBtn.addEventListener('click', () => {
+        if (state.presets.length >= MAX_PRESETS) {
+          showToast(t('toastPresetLimit'));
+          return;
+        }
+        const nextNum = state.presets.length + 1;
+        const targetPane = state.panes[editingBoardPaneIndex];
+        const base = clonePreset(getPaneBoardData(targetPane, editingBoardPaneIndex));
+        const newPreset = {
+          ...base,
+          id: `slot-${Date.now()}`,
+          slotLabel: t('newPresetLabel', { n: nextNum }),
+          tag: `CUSTOM #${nextNum}`
+        };
+        state.presets.push(newPreset);
+        const newIdx = state.presets.length - 1;
+        targetPane.boardPresetIndex = newIdx;
+        targetPane.boardData = clonePreset(newPreset);
+        saveState();
+        loadPaneBoardIntoEditor();
+        renderModalPresetSlots();
+        renderPaneGrid();
+        showToast(t('toastPresetAdded', { n: state.presets.length }));
+      });
+    }
+  }
+
+  if (el.deletePresetBtn) {
+    el.deletePresetBtn.addEventListener('click', () => {
+      if (state.presets.length <= 1) {
+        showToast(t('toastPresetMin'));
+        return;
+      }
+      const targetPane = state.panes[editingBoardPaneIndex];
+      const delIdx = Math.max(
+        0,
+        Math.min(state.presets.length - 1, Number.isInteger(targetPane.boardPresetIndex) ? targetPane.boardPresetIndex : 0)
+      );
+      state.presets.splice(delIdx, 1);
+
+      state.panes.forEach((p) => {
+        if (Number.isInteger(p.boardPresetIndex)) {
+          if (p.boardPresetIndex >= state.presets.length) {
+            p.boardPresetIndex = state.presets.length - 1;
+          } else if (p.boardPresetIndex > delIdx) {
+            p.boardPresetIndex -= 1;
+          }
+        }
+      });
+
+      const nextIdx = Math.min(delIdx, state.presets.length - 1);
+      targetPane.boardPresetIndex = nextIdx;
+      targetPane.boardData = clonePreset(state.presets[nextIdx]);
+      saveState();
+      loadPaneBoardIntoEditor();
+      renderModalPresetSlots();
+      renderPaneGrid();
+      showToast(t('toastPresetDeleted'));
     });
   }
 
@@ -2532,6 +2652,7 @@
     applyLanguage();
     wakeManager.requestWakeLock();
     registerServiceWorker();
+    resetIdleChromeTimer();
   }
 
   init();

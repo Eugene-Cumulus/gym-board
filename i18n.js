@@ -93,7 +93,14 @@
 
       // Board Editor Modal
       boardEditorTitle: '전광판 #{n} 개별 설정 & 프리셋',
-      presetSelectHint: '프리셋 불러오기 (현재 선택한 전광판에만 개별 적용)',
+      presetSelectHint: '프리셋 선택 ({count}/10 · 현재 전광판에만 개별 적용)',
+      addPresetBtn: '+ 추가',
+      deletePresetBtn: '프리셋 삭제',
+      newPresetLabel: '프리셋 {n}',
+      toastPresetAdded: '새 프리셋({n}/10)이 추가되었습니다',
+      toastPresetLimit: '프리셋은 최대 10개까지 등록할 수 있습니다',
+      toastPresetDeleted: '프리셋이 삭제되었습니다',
+      toastPresetMin: '최소 1개의 프리셋은 유지해야 합니다',
       presetNameField: '프리셋 이름',
       presetNamePlaceholder: '예: 중량중',
       topTagField: '상단 태그 배지',
@@ -184,7 +191,7 @@
         { slotLabel: '중량중', tag: 'HEAVY SET · RACK', mainText: '중량 훈련 중 · 3세트 남음', subText: '교대 사용 원하시면 편하게 말씀해 주세요!' },
         { slotLabel: '같이운동', tag: 'OPEN TO WORK IN', mainText: '같이 운동 환영!', subText: '보조(스팟) 필요하거나 루틴 팁 나누실 분 말 걸어주세요' },
         { slotLabel: '집중모드', tag: 'NOISE CANCELING', mainText: '집중 모드 (노이즈 캔슬링 중)', subText: '급한 용무는 손짓해 주세요' },
-        { slotLabel: '도트 LED', tag: 'LED DOT MATRIX', mainText: 'PR 도전 중 · 화이팅!', subText: '잠시만 기다려 주시면 바로 교대 가능합니다' },
+        { slotLabel: '커스텀 A', tag: 'CUSTOM PRESET A', mainText: '프리웨이트 진행 중 · 금방 끝납니다', subText: '필요하시면 바로 교대 사용 가능합니다' },
         { slotLabel: '잠시비움', tag: 'BE RIGHT BACK', mainText: '잠시 물/화장실 다녀옵니다 · 3분 내 복귀', subText: '바벨 및 장비 세팅 유지 중입니다' }
       ],
       durFmt: (h, m, s) => {
@@ -263,7 +270,14 @@
       iconImage: 'Image',
 
       boardEditorTitle: 'Signboard #{n} Settings & Presets',
-      presetSelectHint: 'Load Preset (Applies only to this signboard)',
+      presetSelectHint: 'Presets ({count}/10 · Applies only to this board)',
+      addPresetBtn: '+ Add',
+      deletePresetBtn: 'Delete Preset',
+      newPresetLabel: 'Preset {n}',
+      toastPresetAdded: 'New preset added ({n}/10)',
+      toastPresetLimit: 'You can save up to 10 presets',
+      toastPresetDeleted: 'Preset deleted',
+      toastPresetMin: 'At least 1 preset must remain',
       presetNameField: 'Preset Name',
       presetNamePlaceholder: 'e.g. Heavy Set',
       topTagField: 'Top Badge Tag',
@@ -349,7 +363,7 @@
         { slotLabel: 'Heavy Set', tag: 'HEAVY SET · RACK', mainText: 'Heavy Sets · 3 Left', subText: 'Feel free to ask if you want to work in!' },
         { slotLabel: 'Work In', tag: 'OPEN TO WORK IN', mainText: 'Open to Train Together!', subText: 'Need a spot or want to chat routines? Say hi!' },
         { slotLabel: 'Focus', tag: 'NOISE CANCELING', mainText: 'Focus Mode (ANC On)', subText: 'Wave if you need anything urgent' },
-        { slotLabel: 'LED PR', tag: 'LED DOT MATRIX', mainText: 'Going for a PR!', subText: 'Wrapping up shortly — happy to share the rack' },
+        { slotLabel: 'Custom A', tag: 'CUSTOM PRESET A', mainText: 'Free Weights in Progress · Almost Done', subText: 'Happy to share or work in if you need it!' },
         { slotLabel: 'BRB', tag: 'BE RIGHT BACK', mainText: 'Quick Water Break · Back in 3m', subText: 'Equipment in use — returning shortly' }
       ],
       durFmt: (h, m, s) => {
@@ -428,7 +442,14 @@
       iconImage: '画像',
 
       boardEditorTitle: '電光掲示板 #{n} 個別設定＆プリセット',
-      presetSelectHint: 'プリセット読込（この電光掲示板のみに適用）',
+      presetSelectHint: 'プリセット ({count}/10 · この電光掲示板のみ適用)',
+      addPresetBtn: '+ 追加',
+      deletePresetBtn: 'プリセット削除',
+      newPresetLabel: 'プリセット {n}',
+      toastPresetAdded: 'プリセットを追加しました ({n}/10)',
+      toastPresetLimit: 'プリセットは最大10個まで登録できます',
+      toastPresetDeleted: 'プリセットを削除しました',
+      toastPresetMin: '最低1つのプリセットが必要です',
       presetNameField: 'プリセット名',
       presetNamePlaceholder: '例: 高重量中',
       topTagField: '上部タグバッジ',
@@ -514,7 +535,7 @@
         { slotLabel: '高重量中', tag: 'HEAVY SET · RACK', mainText: '高重量トレ中 · 残り3セット', subText: '交代利用をご希望の方はお気軽に声をかけてください！' },
         { slotLabel: '合トレ歓迎', tag: 'OPEN TO WORK IN', mainText: '一緒にトレ歓迎！', subText: '補助(スポット)やメニュー相談など気軽にどうぞ' },
         { slotLabel: '集中モード', tag: 'NOISE CANCELING', mainText: '集中モード（ノイキャン中）', subText: 'ご用の際は手を振って合図してください' },
-        { slotLabel: 'LED挑戦', tag: 'LED DOT MATRIX', mainText: 'PR挑戦中 · ファイト！', subText: 'まもなく終わります・交代も可能です' },
+        { slotLabel: 'カスタム A', tag: 'CUSTOM PRESET A', mainText: 'フリーウェイト中 · まもなく終わります', subText: '必要でしたらすぐに交代できます！' },
         { slotLabel: '離席中', tag: 'BE RIGHT BACK', mainText: '給水・トイレ離席中 · 3分で戻ります', subText: 'バーベル設定そのまま使用中です' }
       ],
       durFmt: (h, m, s) => {
@@ -593,7 +614,14 @@
       iconImage: '图片',
 
       boardEditorTitle: '电子看板 #{n} 独立设置与预设',
-      presetSelectHint: '加载预设（仅应用于当前选中的看板）',
+      presetSelectHint: '预设 ({count}/10 · 仅应用于当前看板)',
+      addPresetBtn: '+ 新增',
+      deletePresetBtn: '删除预设',
+      newPresetLabel: '预设 {n}',
+      toastPresetAdded: '已新增预设 ({n}/10)',
+      toastPresetLimit: '最多可保存 10 个预设',
+      toastPresetDeleted: '预设已删除',
+      toastPresetMin: '至少需要保留 1 个预设',
       presetNameField: '预设名称',
       presetNamePlaceholder: '例如：大重量训练',
       topTagField: '顶部标签',
@@ -679,7 +707,7 @@
         { slotLabel: '大重量', tag: 'HEAVY SET · RACK', mainText: '大重量训练中 · 还剩3组', subText: '如需交替使用器械欢迎随时打招呼！' },
         { slotLabel: '欢迎合练', tag: 'OPEN TO WORK IN', mainText: '欢迎一起练！', subText: '需要保护(辅助)或交流训练计划请随时开口' },
         { slotLabel: '专注模式', tag: 'NOISE CANCELING', mainText: '专注模式（降噪耳机中）', subText: '有事请直接挥手示意' },
-        { slotLabel: 'LED冲刺', tag: 'LED DOT MATRIX', mainText: '冲击个人记录 PR 中！', subText: '很快结束 · 欢迎交替使用' },
+        { slotLabel: '自定义 A', tag: 'CUSTOM PRESET A', mainText: '自由重量训练中 · 很快结束', subText: '如需使用可以随时交替！' },
         { slotLabel: '暂离3分', tag: 'BE RIGHT BACK', mainText: '去喝水/洗手间 · 3分钟内返回', subText: '杠铃片使用中请勿拆卸' }
       ],
       durFmt: (h, m, s) => {
@@ -758,7 +786,14 @@
       iconImage: 'इमेज',
 
       boardEditorTitle: 'साइनबोर्ड #{n} सेटिंग्स और प्रीसेट',
-      presetSelectHint: 'प्रीसेट चुनें (केवल इस साइनबोर्ड पर लागू होगा)',
+      presetSelectHint: 'प्रीसेट ({count}/10 · केवल इस बोर्ड पर लागू)',
+      addPresetBtn: '+ जोड़ें',
+      deletePresetBtn: 'प्रीसेट हटाएं',
+      newPresetLabel: 'प्रीसेट {n}',
+      toastPresetAdded: 'नया प्रीसेट जोड़ा गया ({n}/10)',
+      toastPresetLimit: 'अधिकतम 10 प्रीसेट सहेजे जा सकते हैं',
+      toastPresetDeleted: 'प्रीसेट हटाया गया',
+      toastPresetMin: 'कम से कम 1 प्रीसेट आवश्यक है',
       presetNameField: 'प्रीसेट नाम',
       presetNamePlaceholder: 'जैसे: हैवी सेट',
       topTagField: 'शीर्ष बैज टैग',
@@ -844,7 +879,7 @@
         { slotLabel: 'हैवी सेट', tag: 'HEAVY SET · RACK', mainText: 'हैवी वर्कआउट · 3 सेट बाकी', subText: 'बारी-बारी से उपयोग करने के लिए बेझिझक पूछें!' },
         { slotLabel: 'साथ ट्रेनिंग', tag: 'OPEN TO WORK IN', mainText: 'साथ वर्कआउट का स्वागत!', subText: 'स्पॉट चाहिए या टिप्स साझा करने हों तो बात करें' },
         { slotLabel: 'फोकस मोड', tag: 'NOISE CANCELING', mainText: 'फोकस मोड (ANC चालू)', subText: 'ज़रूरी बात के लिए हाथ हिलाकर इशारा करें' },
-        { slotLabel: 'LED PR', tag: 'LED DOT MATRIX', mainText: 'नया PR प्रयास · चलो!', subText: 'जल्द ही समाप्त होगा — रैक साझा कर सकते हैं' },
+        { slotLabel: 'कस्टम A', tag: 'CUSTOM PRESET A', mainText: 'फ्री वेट वर्कआउट · जल्द समाप्त होगा', subText: 'चाहें तो बारी-बारी से उपयोग कर सकते हैं!' },
         { slotLabel: '3 मि. ब्रेक', tag: 'BE RIGHT BACK', mainText: 'पानी ब्रेक · 3 मिनट में वापस', subText: 'उपकरण उपयोग में है — जल्द लौट रहा हूँ' }
       ],
       durFmt: (h, m, s) => {
@@ -871,6 +906,15 @@
       return DICT[lang] || DICT.en;
     },
     findMatchingDefaultPresetIndex(mainText, subText) {
+      const legacySlot3Main = [
+        'PR 도전 중 · 화이팅!',
+        'Going for a PR!',
+        'PR挑戦中 · ファイト！',
+        '冲击个人记录 PR 中！',
+        'नया PR प्रयास · चलो!'
+      ];
+      if (legacySlot3Main.includes(mainText)) return 3;
+
       for (let l = 0; l < SUPPORTED_LANGS.length; l++) {
         const list = DICT[SUPPORTED_LANGS[l]].defaultPresets;
         for (let i = 0; i < list.length; i++) {

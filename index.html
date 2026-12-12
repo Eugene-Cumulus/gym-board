@@ -264,11 +264,14 @@
         <button class="modal-close" data-close-modal="boardEditorModal" type="button" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
-        <!-- 5 One-Touch Preset Selector Strip -->
+        <!-- Up to 10 Wrapped Preset Selector Strip -->
         <div class="field">
-          <span data-i18n="presetSelectHint">프리셋 불러오기 (현재 선택한 전광판에만 개별 적용)</span>
+          <div class="preset-strip-header">
+            <span id="presetCountLabel">프리셋 선택 (5/10)</span>
+            <button id="deletePresetBtn" class="text-danger-btn" data-i18n="deletePresetBtn" type="button">프리셋 삭제</button>
+          </div>
           <div class="modal-preset-slots" id="modalPresetSlots" role="radiogroup" aria-label="Presets">
-            <!-- Populated by app.js -->
+            <!-- Populated by app.js (wraps into 2 rows, up to 10 presets + Add button) -->
           </div>
         </div>
 
