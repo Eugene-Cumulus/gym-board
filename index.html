@@ -94,18 +94,19 @@
 
           <div class="hms-tile-grid">
             <label class="hms-tile">
-              <input id="cfgHours" type="number" min="0" max="23" value="0" inputmode="numeric" />
+              <input id="cfgHours" type="number" min="0" max="99" value="0" inputmode="numeric" />
               <span>hours</span>
             </label>
             <label class="hms-tile">
-              <input id="cfgMinutes" type="number" min="0" max="59" value="1" inputmode="numeric" />
+              <input id="cfgMinutes" type="number" min="0" max="5999" value="1" inputmode="numeric" />
               <span>minutes</span>
             </label>
             <label class="hms-tile">
-              <input id="cfgSeconds" type="number" min="0" max="59" value="30" inputmode="numeric" />
+              <input id="cfgSeconds" type="number" min="0" max="359999" value="30" inputmode="numeric" />
               <span>seconds</span>
             </label>
           </div>
+          <div class="hms-preview" id="cfgTimePreview">설정 시간: 01:30 (60분 → 1시간 자동 변환)</div>
         </div>
 
         <!-- Rounds / Interval Config -->
@@ -233,18 +234,42 @@
           </label>
         </div>
 
-        <label class="toggle-row">
-          <span>전광판 스크롤 (Marquee) 효과</span>
-          <input id="editMarqueeToggle" type="checkbox" />
+        <div class="form-grid-2">
+          <label class="field">
+            <span>문구 정렬</span>
+            <select id="editTextAlign">
+              <option value="center">중앙 정렬 (Center)</option>
+              <option value="left">좌측 정렬 (Left)</option>
+              <option value="right">우측 정렬 (Right)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>전광판 스타일</span>
+            <select id="editDisplayStyle">
+              <option value="clean">고대비 네온 (Clean)</option>
+              <option value="led">전체 LED 도트 매트릭스</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>모션 / 애니메이션 효과</span>
+          <select id="editBoardEffect">
+            <option value="none">고정 (없음)</option>
+            <option value="marquee">전광판 스크롤 (Marquee)</option>
+            <option value="pulse">네온 숨쉬기 (Pulse)</option>
+            <option value="scan">LED 스캔라인 (Scan)</option>
+          </select>
         </label>
 
-        <!-- Icon / Dot-Matrix / Custom Image -->
+        <!-- Icon / Dot-Matrix / Dot Animation / Custom Image -->
         <div class="field">
-          <span>아이콘 / 도트 매트릭스 / 커스텀 이미지</span>
-          <div class="icon-type-tabs" id="iconTypeTabs">
+          <span>아이콘 / 도트 애니메이션 / 커스텀 이미지</span>
+          <div class="icon-type-tabs icon-type-tabs-4" id="iconTypeTabs">
             <button class="chip-btn active" data-icon-type="emoji" type="button">이모지</button>
-            <button class="chip-btn" data-icon-type="dot" type="button">도트 매트릭스</button>
-            <button class="chip-btn" data-icon-type="image" type="button">이미지 업로드</button>
+            <button class="chip-btn" data-icon-type="dot" type="button">도트 아이콘</button>
+            <button class="chip-btn" data-icon-type="dotAnim" type="button">도트 애니</button>
+            <button class="chip-btn" data-icon-type="image" type="button">이미지</button>
           </div>
 
           <div id="emojiPickerPanel" class="icon-picker-panel">
@@ -254,6 +279,10 @@
 
           <div id="dotPickerPanel" class="icon-picker-panel" hidden>
             <div class="dot-picker-grid" id="dotPickerGrid"></div>
+          </div>
+
+          <div id="dotAnimPickerPanel" class="icon-picker-panel" hidden>
+            <div class="dot-anim-grid" id="dotAnimPickerGrid"></div>
           </div>
 
           <div id="imagePickerPanel" class="icon-picker-panel" hidden>

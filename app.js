@@ -160,6 +160,309 @@
     }
   ];
 
+  const DOT_ANIMATIONS = [
+    {
+      id: 'barbell-lift',
+      name: '바벨 리프팅',
+      frames: [
+        [
+          '000000000',
+          '000000000',
+          '000000000',
+          '010000010',
+          '110000011',
+          '111111111',
+          '110000011',
+          '010000010',
+          '000000000'
+        ],
+        [
+          '000000000',
+          '000000000',
+          '010000010',
+          '110000011',
+          '111111111',
+          '110000011',
+          '010000010',
+          '000000000',
+          '000000000'
+        ],
+        [
+          '010000010',
+          '110000011',
+          '111111111',
+          '110000011',
+          '010000010',
+          '000000000',
+          '000010000',
+          '000111000',
+          '000000000'
+        ],
+        [
+          '000000000',
+          '000000000',
+          '010000010',
+          '110000011',
+          '111111111',
+          '110000011',
+          '010000010',
+          '000000000',
+          '000000000'
+        ]
+      ]
+    },
+    {
+      id: 'flame-flicker',
+      name: '타오르는 불꽃',
+      frames: [
+        [
+          '000010000',
+          '000110000',
+          '001111000',
+          '011011100',
+          '011111110',
+          '111101110',
+          '111000110',
+          '011111100',
+          '001111000'
+        ],
+        [
+          '000001000',
+          '000111000',
+          '001101100',
+          '011111100',
+          '111011110',
+          '111101110',
+          '011000110',
+          '011111100',
+          '001111000'
+        ],
+        [
+          '000100000',
+          '000110000',
+          '001111000',
+          '011101100',
+          '011111110',
+          '111010110',
+          '111000110',
+          '011111100',
+          '001111000'
+        ],
+        [
+          '000010000',
+          '001011000',
+          '001111000',
+          '011111100',
+          '011011110',
+          '111101110',
+          '111000110',
+          '011111100',
+          '001111000'
+        ]
+      ]
+    },
+    {
+      id: 'equalizer',
+      name: '이퀄라이저',
+      frames: [
+        [
+          '000000000',
+          '000100000',
+          '000100010',
+          '010100010',
+          '010101010',
+          '010101010',
+          '010101010',
+          '010101010',
+          '010101010'
+        ],
+        [
+          '000001000',
+          '010001000',
+          '010001000',
+          '010101000',
+          '010101010',
+          '010101010',
+          '010101010',
+          '010101010',
+          '010101010'
+        ],
+        [
+          '000000010',
+          '000000010',
+          '000100010',
+          '000101010',
+          '010101010',
+          '010101010',
+          '010101010',
+          '010101010',
+          '010101010'
+        ],
+        [
+          '010000000',
+          '010100000',
+          '010101000',
+          '010101000',
+          '010101010',
+          '010101010',
+          '010101010',
+          '010101010',
+          '010101010'
+        ]
+      ]
+    },
+    {
+      id: 'pulse-heart',
+      name: '심박 펄스',
+      frames: [
+        [
+          '000000000',
+          '011000110',
+          '111101111',
+          '111111111',
+          '111111111',
+          '011111110',
+          '001111100',
+          '000111000',
+          '000010000'
+        ],
+        [
+          '000000000',
+          '000000000',
+          '001101100',
+          '011111110',
+          '011111110',
+          '001111100',
+          '000111000',
+          '000010000',
+          '000000000'
+        ],
+        [
+          '011000110',
+          '111101111',
+          '111111111',
+          '111111111',
+          '111111111',
+          '011111110',
+          '001111100',
+          '000111000',
+          '000010000'
+        ],
+        [
+          '000000000',
+          '000000000',
+          '001101100',
+          '011111110',
+          '011111110',
+          '001111100',
+          '000111000',
+          '000010000',
+          '000000000'
+        ]
+      ]
+    },
+    {
+      id: 'bolt-charge',
+      name: '에너지 충전',
+      frames: [
+        [
+          '000000000',
+          '000011000',
+          '000110000',
+          '001100000',
+          '011111100',
+          '000111000',
+          '000010000',
+          '000000000',
+          '000000000'
+        ],
+        [
+          '000011000',
+          '000110000',
+          '001100000',
+          '011111100',
+          '000111100',
+          '000011000',
+          '000110000',
+          '001100000',
+          '010000000'
+        ],
+        [
+          '100011001',
+          '000110000',
+          '001100000',
+          '011111100',
+          '000111100',
+          '000011000',
+          '000110000',
+          '001100000',
+          '110000001'
+        ],
+        [
+          '000011000',
+          '000110000',
+          '001100000',
+          '011111100',
+          '000111100',
+          '000011000',
+          '000110000',
+          '001100000',
+          '010000000'
+        ]
+      ]
+    },
+    {
+      id: 'wave-welcome',
+      name: '환영 웨이브',
+      frames: [
+        [
+          '000000000',
+          '001000000',
+          '000100000',
+          '000010000',
+          '000001000',
+          '000010000',
+          '000100000',
+          '001000000',
+          '000000000'
+        ],
+        [
+          '000000000',
+          '010010000',
+          '001001000',
+          '000100100',
+          '000010010',
+          '000100100',
+          '001001000',
+          '010010000',
+          '000000000'
+        ],
+        [
+          '000000000',
+          '001001000',
+          '000100100',
+          '000010010',
+          '000001001',
+          '000010010',
+          '000100100',
+          '001001000',
+          '000000000'
+        ],
+        [
+          '000000000',
+          '000010010',
+          '000001001',
+          '000000100',
+          '000000010',
+          '000000100',
+          '000001001',
+          '000010010',
+          '000000000'
+        ]
+      ]
+    }
+  ];
+
   const QUICK_EMOJIS = [
     '🔥', '🤝', '🎧', '💪', '⚡', '🏋️',
     '⏱️', '🛑', '✅', '🚀', '🦾', '💧',
@@ -234,10 +537,13 @@
           subText: '교대 사용 원하시면 편하게 말씀해 주세요!',
           accent: 'amber',
           fontSize: 'md',
-          marquee: false,
+          align: 'center',
+          displayStyle: 'clean',
+          effect: 'none',
           iconType: 'emoji',
           emoji: '🔥',
           dotId: 'barbell',
+          dotAnimId: 'flame-flicker',
           imageData: ''
         },
         {
@@ -248,10 +554,13 @@
           subText: '보조(스팟) 필요하거나 루틴 팁 나누실 분 말 걸어주세요',
           accent: 'green',
           fontSize: 'md',
-          marquee: false,
+          align: 'center',
+          displayStyle: 'clean',
+          effect: 'none',
           iconType: 'emoji',
           emoji: '🤝',
           dotId: 'handshake',
+          dotAnimId: 'wave-welcome',
           imageData: ''
         },
         {
@@ -262,38 +571,47 @@
           subText: '급한 용무는 손짓해 주세요',
           accent: 'white',
           fontSize: 'md',
-          marquee: false,
-          iconType: 'emoji',
+          align: 'center',
+          displayStyle: 'led',
+          effect: 'none',
+          iconType: 'dotAnim',
           emoji: '🎧',
           dotId: 'headphones',
+          dotAnimId: 'equalizer',
           imageData: ''
         },
         {
           id: 'slot-4',
-          slotLabel: '커스텀 A',
-          tag: 'CUSTOM PRESET A',
-          mainText: '프리웨이트 진행 중 · 금방 끝납니다',
-          subText: '필요하시면 바로 교대 사용 가능합니다',
+          slotLabel: '도트 LED',
+          tag: 'LED DOT MATRIX',
+          mainText: 'PR 도전 중 · 화이팅!',
+          subText: '잠시만 기다려 주시면 바로 교대 가능합니다',
           accent: 'cyan',
           fontSize: 'md',
-          marquee: false,
-          iconType: 'dot',
+          align: 'center',
+          displayStyle: 'led',
+          effect: 'scan',
+          iconType: 'dotAnim',
           emoji: '💪',
           dotId: 'dumbbell',
+          dotAnimId: 'barbell-lift',
           imageData: ''
         },
         {
           id: 'slot-5',
-          slotLabel: '커스텀 B',
-          tag: 'CUSTOM PRESET B',
+          slotLabel: '잠시비움',
+          tag: 'BE RIGHT BACK',
           mainText: '잠시 물/화장실 다녀옵니다 · 3분 내 복귀',
           subText: '바벨 및 장비 세팅 유지 중입니다',
           accent: 'amber',
           fontSize: 'md',
-          marquee: true,
-          iconType: 'dot',
+          align: 'center',
+          displayStyle: 'led',
+          effect: 'marquee',
+          iconType: 'dotAnim',
           emoji: '⚡',
           dotId: 'bolt',
+          dotAnimId: 'bolt-charge',
           imageData: ''
         }
       ]
@@ -349,10 +667,16 @@
     }
 
     if (Array.isArray(parsed.presets) && parsed.presets.length >= 5) {
-      merged.presets = parsed.presets.slice(0, 5).map((p, idx) => ({
-        ...defaults.presets[idx],
-        ...p
-      }));
+      merged.presets = parsed.presets.slice(0, 5).map((p, idx) => {
+        const base = { ...defaults.presets[idx], ...p };
+        if (!base.effect) {
+          base.effect = p.marquee ? 'marquee' : 'none';
+        }
+        if (!base.align) base.align = 'center';
+        if (!base.displayStyle) base.displayStyle = 'clean';
+        if (!base.dotAnimId) base.dotAnimId = defaults.presets[idx].dotAnimId;
+        return base;
+      });
     } else {
       merged.presets = defaults.presets;
     }
@@ -401,6 +725,7 @@
     cfgHours: document.getElementById('cfgHours'),
     cfgMinutes: document.getElementById('cfgMinutes'),
     cfgSeconds: document.getElementById('cfgSeconds'),
+    cfgTimePreview: document.getElementById('cfgTimePreview'),
     cfgWorkSec: document.getElementById('cfgWorkSec'),
     cfgRestSec: document.getElementById('cfgRestSec'),
     cfgRoundsCount: document.getElementById('cfgRoundsCount'),
@@ -418,13 +743,17 @@
     editSubText: document.getElementById('editSubText'),
     editAccentColor: document.getElementById('editAccentColor'),
     editFontSize: document.getElementById('editFontSize'),
-    editMarqueeToggle: document.getElementById('editMarqueeToggle'),
+    editTextAlign: document.getElementById('editTextAlign'),
+    editDisplayStyle: document.getElementById('editDisplayStyle'),
+    editBoardEffect: document.getElementById('editBoardEffect'),
     iconTypeTabs: Array.from(document.querySelectorAll('#iconTypeTabs [data-icon-type]')),
     emojiPickerPanel: document.getElementById('emojiPickerPanel'),
     editEmojiInput: document.getElementById('editEmojiInput'),
     emojiQuickGrid: document.getElementById('emojiQuickGrid'),
     dotPickerPanel: document.getElementById('dotPickerPanel'),
     dotPickerGrid: document.getElementById('dotPickerGrid'),
+    dotAnimPickerPanel: document.getElementById('dotAnimPickerPanel'),
+    dotAnimPickerGrid: document.getElementById('dotAnimPickerGrid'),
     imagePickerPanel: document.getElementById('imagePickerPanel'),
     editImagePreview: document.getElementById('editImagePreview'),
     editImageFile: document.getElementById('editImageFile'),
@@ -921,34 +1250,59 @@
   }
 
   /* ==========================================================================
-     Dot-Matrix SVG & Signboard Visual Helpers
+     Dot-Matrix SVG & Live Dot-Matrix Animation Renderer
      ========================================================================== */
-  function renderDotMatrixSVG(dotId) {
-    const icon = DOT_ICONS.find((d) => d.id === dotId) || DOT_ICONS[0];
+  let dotAnimFrameTick = 0;
+
+  function renderDotGridSVG(grid) {
     const dots = [];
-    for (let r = 0; r < icon.grid.length; r++) {
-      const row = icon.grid[r];
+    for (let r = 0; r < grid.length; r++) {
+      const row = grid[r];
       for (let c = 0; c < row.length; c++) {
         const lit = row[c] === '1';
         const cx = 6 + c * 10;
         const cy = 6 + r * 10;
         dots.push(
-          `<circle cx="${cx}" cy="${cy}" r="${lit ? 3.9 : 1.7}" fill="${lit ? 'currentColor' : 'rgba(255,255,255,0.1)'}" />`
+          `<circle cx="${cx}" cy="${cy}" r="${lit ? 3.9 : 1.6}" fill="${lit ? 'currentColor' : 'rgba(255,255,255,0.1)'}" />`
         );
       }
     }
     return `<svg viewBox="0 0 92 92" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${dots.join('')}</svg>`;
   }
 
+  function renderDotMatrixSVG(dotId) {
+    const icon = DOT_ICONS.find((d) => d.id === dotId) || DOT_ICONS[0];
+    return renderDotGridSVG(icon.grid);
+  }
+
+  function renderDotAnimSVG(animId, frameOffset = dotAnimFrameTick) {
+    const anim = DOT_ANIMATIONS.find((a) => a.id === animId) || DOT_ANIMATIONS[0];
+    const grid = anim.frames[frameOffset % anim.frames.length];
+    return renderDotGridSVG(grid);
+  }
+
   function renderPresetVisualHTML(preset) {
     if (preset.iconType === 'image' && preset.imageData) {
       return `<img src="${preset.imageData}" alt="커스텀 로고" />`;
+    }
+    if (preset.iconType === 'dotAnim') {
+      const animId = preset.dotAnimId || DOT_ANIMATIONS[0].id;
+      return `<span class="dot-anim-host" data-dot-anim="${escapeHTML(animId)}">${renderDotAnimSVG(animId)}</span>`;
     }
     if (preset.iconType === 'dot') {
       return renderDotMatrixSVG(preset.dotId);
     }
     return `<span>${escapeHTML(preset.emoji || '🔥')}</span>`;
   }
+
+  setInterval(() => {
+    const hosts = document.querySelectorAll('[data-dot-anim]');
+    if (hosts.length === 0) return;
+    dotAnimFrameTick = (dotAnimFrameTick + 1) % 4;
+    hosts.forEach((host) => {
+      host.innerHTML = renderDotAnimSVG(host.dataset.dotAnim, dotAnimFrameTick);
+    });
+  }, 320);
 
   /* ==========================================================================
      Render 1~4 Split Pane Grid & Fine-Grained DOM Patching
@@ -982,6 +1336,7 @@
         const downDisabled = idx === visiblePanes.length - 1 ? 'disabled' : '';
 
         if (pane.type === 'board') {
+          const boardEffect = activePreset.effect || (activePreset.marquee ? 'marquee' : 'none');
           return `
             <section
               class="pane pane-board"
@@ -990,6 +1345,9 @@
               data-theme="${pane.theme || 'black'}"
               data-accent="${activePreset.accent || 'amber'}"
               data-size="${activePreset.fontSize || 'md'}"
+              data-align="${activePreset.align || 'center'}"
+              data-style="${activePreset.displayStyle || 'clean'}"
+              data-effect="${boardEffect}"
               aria-label="전광판 보드"
             >
               <div class="pane-bar">
@@ -1008,7 +1366,7 @@
                 <div class="board-body-inner">
                   <div class="board-visual">${renderPresetVisualHTML(activePreset)}</div>
                   <div class="board-copy">
-                    <div class="board-main-wrap ${activePreset.marquee ? 'is-marquee' : ''}">
+                    <div class="board-main-wrap ${boardEffect === 'marquee' ? 'is-marquee' : ''}">
                       <div class="board-main-text">${escapeHTML(activePreset.mainText || '')}</div>
                     </div>
                     ${activePreset.subText ? `<div class="board-sub-text">${escapeHTML(activePreset.subText)}</div>` : ''}
@@ -1117,7 +1475,9 @@
     liveDotEl.classList.remove('is-idle', 'is-amber');
 
     if (pane.type === 'countdown') {
-      digitsEl.textContent = formatCountdown(rt.cdRemainingMs);
+      const formatted = formatCountdown(rt.cdRemainingMs);
+      digitsEl.textContent = formatted;
+      digitsEl.classList.toggle('is-long-time', formatted.length >= 7);
       subDigitsEl.hidden = true;
       titleEl.textContent = 'COUNTDOWN';
       progressTrackEl.hidden = false;
@@ -1144,6 +1504,7 @@
     } else if (pane.type === 'stopwatch') {
       const parts = formatStopwatchParts(rt.swElapsedMs);
       digitsEl.textContent = parts.main;
+      digitsEl.classList.toggle('is-long-time', parts.main.length >= 7);
       subDigitsEl.textContent = parts.sub;
       subDigitsEl.hidden = false;
       titleEl.textContent = 'STOPWATCH';
@@ -1166,7 +1527,9 @@
       }
     } else if (pane.type === 'rounds') {
       const totalRounds = Math.max(1, pane.rounds || 8);
-      digitsEl.textContent = formatCountdown(rt.intRemainingMs);
+      const formatted = formatCountdown(rt.intRemainingMs);
+      digitsEl.textContent = formatted;
+      digitsEl.classList.toggle('is-long-time', formatted.length >= 7);
       subDigitsEl.hidden = true;
       titleEl.textContent = `ROUNDS ${rt.intRound}/${totalRounds}`;
       progressTrackEl.hidden = false;
@@ -1243,6 +1606,43 @@
     el.cfgMoveDownBtn.disabled = editingPaneIndex >= state.paneCount - 1;
   }
 
+  function readFlexibleCountdownSec() {
+    const hrs = Math.max(0, Math.floor(Number(el.cfgHours.value) || 0));
+    const mins = Math.max(0, Math.floor(Number(el.cfgMinutes.value) || 0));
+    const secs = Math.max(0, Math.floor(Number(el.cfgSeconds.value) || 0));
+    return Math.max(1, Math.min(359999, hrs * 3600 + mins * 60 + secs));
+  }
+
+  function formatKoreanDuration(totalSec) {
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    const parts = [];
+    if (h > 0) parts.push(`${h}시간`);
+    if (m > 0) parts.push(`${m}분`);
+    if (s > 0 || parts.length === 0) parts.push(`${s}초`);
+    return parts.join(' ');
+  }
+
+  function updateTimePreview() {
+    const totalSec = readFlexibleCountdownSec();
+    el.cfgTimePreview.textContent = `설정 시간: ${formatCountdown(totalSec * 1000)} (${formatKoreanDuration(totalSec)})`;
+  }
+
+  function normalizeHMSInputs() {
+    const totalSec = readFlexibleCountdownSec();
+    el.cfgHours.value = Math.floor(totalSec / 3600);
+    el.cfgMinutes.value = Math.floor((totalSec % 3600) / 60);
+    el.cfgSeconds.value = totalSec % 60;
+    updateTimePreview();
+  }
+
+  [el.cfgHours, el.cfgMinutes, el.cfgSeconds].forEach((inputEl) => {
+    inputEl.addEventListener('input', updateTimePreview);
+    inputEl.addEventListener('blur', normalizeHMSInputs);
+    inputEl.addEventListener('change', normalizeHMSInputs);
+  });
+
   function openPaneConfigModal(paneIndex) {
     editingPaneIndex = paneIndex;
     const pane = state.panes[paneIndex];
@@ -1251,10 +1651,11 @@
       theme: pane.theme || 'black'
     };
 
-    const dur = Math.max(5, pane.durationSec || 90);
+    const dur = Math.max(1, pane.durationSec || 90);
     el.cfgHours.value = Math.floor(dur / 3600);
     el.cfgMinutes.value = Math.floor((dur % 3600) / 60);
     el.cfgSeconds.value = dur % 60;
+    updateTimePreview();
 
     el.cfgWorkSec.value = pane.workSec || 20;
     el.cfgRestSec.value = pane.restSec ?? 10;
@@ -1284,6 +1685,7 @@
       el.cfgHours.value = Math.floor(sec / 3600);
       el.cfgMinutes.value = Math.floor((sec % 3600) / 60);
       el.cfgSeconds.value = sec % 60;
+      updateTimePreview();
     });
   });
 
@@ -1315,10 +1717,7 @@
 
   el.savePaneConfigBtn.addEventListener('click', () => {
     const pane = state.panes[editingPaneIndex];
-    const hrs = Math.max(0, Math.min(23, Number(el.cfgHours.value) || 0));
-    const mins = Math.max(0, Math.min(59, Number(el.cfgMinutes.value) || 0));
-    const secs = Math.max(0, Math.min(59, Number(el.cfgSeconds.value) || 0));
-    const durationSec = Math.max(5, hrs * 3600 + mins * 60 + secs);
+    const durationSec = readFlexibleCountdownSec();
 
     const workSec = Math.max(5, Math.min(3600, Number(el.cfgWorkSec.value) || 20));
     const restSec = Math.max(0, Math.min(3600, Number(el.cfgRestSec.value) || 0));
@@ -1354,6 +1753,7 @@
   let boardEditorDraft = {
     iconType: 'emoji',
     dotId: 'barbell',
+    dotAnimId: 'barbell-lift',
     imageData: ''
   };
 
@@ -1381,6 +1781,22 @@
     el.dotPickerGrid.querySelectorAll('.dot-choice').forEach((btn) => {
       btn.addEventListener('click', () => {
         boardEditorDraft.dotId = btn.dataset.dotId;
+        highlightBoardPickers();
+      });
+    });
+
+    el.dotAnimPickerGrid.innerHTML = DOT_ANIMATIONS.map(
+      (an) => `
+        <button class="dot-anim-choice" data-dot-anim-id="${an.id}" type="button">
+          <span class="dot-anim-host" data-dot-anim="${an.id}">${renderDotAnimSVG(an.id)}</span>
+          <span>${an.name}</span>
+        </button>
+      `
+    ).join('');
+
+    el.dotAnimPickerGrid.querySelectorAll('.dot-anim-choice').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        boardEditorDraft.dotAnimId = btn.dataset.dotAnimId;
         highlightBoardPickers();
       });
     });
@@ -1427,12 +1843,15 @@
     el.editSubText.value = preset.subText || '';
     el.editAccentColor.value = preset.accent || 'amber';
     el.editFontSize.value = preset.fontSize || 'md';
-    el.editMarqueeToggle.checked = Boolean(preset.marquee);
+    el.editTextAlign.value = preset.align || 'center';
+    el.editDisplayStyle.value = preset.displayStyle || 'clean';
+    el.editBoardEffect.value = preset.effect || (preset.marquee ? 'marquee' : 'none');
     el.editEmojiInput.value = preset.emoji || '🔥';
 
     boardEditorDraft = {
       iconType: preset.iconType || 'emoji',
       dotId: preset.dotId || 'barbell',
+      dotAnimId: preset.dotAnimId || 'barbell-lift',
       imageData: preset.imageData || ''
     };
     highlightBoardPickers();
@@ -1444,6 +1863,7 @@
     });
     el.emojiPickerPanel.hidden = boardEditorDraft.iconType !== 'emoji';
     el.dotPickerPanel.hidden = boardEditorDraft.iconType !== 'dot';
+    el.dotAnimPickerPanel.hidden = boardEditorDraft.iconType !== 'dotAnim';
     el.imagePickerPanel.hidden = boardEditorDraft.iconType !== 'image';
 
     el.emojiQuickGrid.querySelectorAll('.emoji-choice').forEach((btn) => {
@@ -1452,6 +1872,10 @@
 
     el.dotPickerGrid.querySelectorAll('.dot-choice').forEach((btn) => {
       btn.classList.toggle('selected', btn.dataset.dotId === boardEditorDraft.dotId);
+    });
+
+    el.dotAnimPickerGrid.querySelectorAll('.dot-anim-choice').forEach((btn) => {
+      btn.classList.toggle('selected', btn.dataset.dotAnimId === boardEditorDraft.dotAnimId);
     });
 
     if (boardEditorDraft.imageData) {
@@ -1523,6 +1947,7 @@
     const current = state.presets[idx];
     const nextIconType =
       boardEditorDraft.iconType === 'image' && !boardEditorDraft.imageData ? 'emoji' : boardEditorDraft.iconType;
+    const chosenEffect = el.editBoardEffect.value || 'none';
 
     state.presets[idx] = {
       ...current,
@@ -1532,10 +1957,14 @@
       subText: el.editSubText.value.trim(),
       accent: el.editAccentColor.value,
       fontSize: el.editFontSize.value,
-      marquee: el.editMarqueeToggle.checked,
+      align: el.editTextAlign.value || 'center',
+      displayStyle: el.editDisplayStyle.value || 'clean',
+      effect: chosenEffect,
+      marquee: chosenEffect === 'marquee',
       iconType: nextIconType,
       emoji: el.editEmojiInput.value.trim() || '🔥',
       dotId: boardEditorDraft.dotId,
+      dotAnimId: boardEditorDraft.dotAnimId,
       imageData: boardEditorDraft.imageData
     };
 
