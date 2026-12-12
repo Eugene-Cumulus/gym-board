@@ -3,6 +3,15 @@
 
   const STORAGE_KEY_V2 = 'gymBoardTimerState_v2';
   const STORAGE_KEY_V1 = 'gymBoardTimerState_v1';
+  const I18N = window.GymI18n;
+
+  function t(key, vars) {
+    return I18N.t(state ? state.language : 'auto', key, vars);
+  }
+
+  function getLangPack() {
+    return I18N.getPack(state ? state.language : 'auto');
+  }
 
   /* ==========================================================================
      Dot-Matrix 9x9 LED Pictograms
@@ -483,9 +492,12 @@
     hiit: { workSec: 40, restSec: 20, rounds: 8 }
   };
 
-  function createDefaultState() {
+  function createDefaultState(langPref = 'auto') {
+    const pack = I18N.getPack(langPref);
+    const dp = pack.defaultPresets;
     return {
       version: 2,
+      language: langPref,
       soundEnabled: true,
       oledShiftEnabled: true,
       paneCount: 2,
@@ -575,10 +587,10 @@
       presets: [
         {
           id: 'slot-1',
-          slotLabel: '중량중',
-          tag: 'HEAVY SET · RACK',
-          mainText: '중량 훈련 중 · 3세트 남음',
-          subText: '교대 사용 원하시면 편하게 말씀해 주세요!',
+          slotLabel: dp[0].slotLabel,
+          tag: dp[0].tag,
+          mainText: dp[0].mainText,
+          subText: dp[0].subText,
           accent: 'amber',
           fontSize: 'md',
           align: 'center',
@@ -592,10 +604,10 @@
         },
         {
           id: 'slot-2',
-          slotLabel: '같이운동',
-          tag: 'OPEN TO WORK IN',
-          mainText: '같이 운동 환영!',
-          subText: '보조(스팟) 필요하거나 루틴 팁 나누실 분 말 걸어주세요',
+          slotLabel: dp[1].slotLabel,
+          tag: dp[1].tag,
+          mainText: dp[1].mainText,
+          subText: dp[1].subText,
           accent: 'green',
           fontSize: 'md',
           align: 'center',
@@ -609,10 +621,10 @@
         },
         {
           id: 'slot-3',
-          slotLabel: '집중모드',
-          tag: 'NOISE CANCELING',
-          mainText: '집중 모드 (노이즈 캔슬링 중)',
-          subText: '급한 용무는 손짓해 주세요',
+          slotLabel: dp[2].slotLabel,
+          tag: dp[2].tag,
+          mainText: dp[2].mainText,
+          subText: dp[2].subText,
           accent: 'white',
           fontSize: 'md',
           align: 'center',
@@ -626,10 +638,10 @@
         },
         {
           id: 'slot-4',
-          slotLabel: '도트 LED',
-          tag: 'LED DOT MATRIX',
-          mainText: 'PR 도전 중 · 화이팅!',
-          subText: '잠시만 기다려 주시면 바로 교대 가능합니다',
+          slotLabel: dp[3].slotLabel,
+          tag: dp[3].tag,
+          mainText: dp[3].mainText,
+          subText: dp[3].subText,
           accent: 'cyan',
           fontSize: 'md',
           align: 'center',
@@ -643,10 +655,10 @@
         },
         {
           id: 'slot-5',
-          slotLabel: '잠시비움',
-          tag: 'BE RIGHT BACK',
-          mainText: '잠시 물/화장실 다녀옵니다 · 3분 내 복귀',
-          subText: '바벨 및 장비 세팅 유지 중입니다',
+          slotLabel: dp[4].slotLabel,
+          tag: dp[4].tag,
+          mainText: dp[4].mainText,
+          subText: dp[4].subText,
           accent: 'amber',
           fontSize: 'md',
           align: 'center',
@@ -692,8 +704,10 @@
 
   function mergeState(defaults, parsed) {
     if (!parsed || typeof parsed !== 'object') return defaults;
+    const validLangs = ['auto', ...I18N.SUPPORTED_LANGS];
     const merged = {
       ...defaults,
+      language: validLangs.includes(parsed.language) ? parsed.language : 'auto',
       soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : defaults.soundEnabled,
       oledShiftEnabled: typeof parsed.oledShiftEnabled === 'boolean' ? parsed.oledShiftEnabled : defaults.oledShiftEnabled,
       paneCount: [1, 2, 3, 4].includes(Number(parsed.paneCount)) ? Number(parsed.paneCount) : defaults.paneCount,
@@ -777,7 +791,7 @@
       localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(state));
     } catch (err) {
       console.error('Save failed:', err);
-      showToast('저장 용량이 부족합니다. 업로드 이미지를 줄여 주세요.');
+      showToast(t('toastStorageFull'));
     }
   }
 
@@ -861,6 +875,8 @@
 
     // Settings Modal
     settingsModal: document.getElementById('settingsModal'),
+    languageSelect: document.getElementById('languageSelect'),
+    langCurrentHint: document.getElementById('langCurrentHint'),
     wakeDetailText: document.getElementById('wakeDetailText'),
     retryWakeLockBtn: document.getElementById('retryWakeLockBtn'),
     toggleFallbackBtn: document.getElementById('toggleFallbackBtn'),
@@ -1006,18 +1022,15 @@
 
       if (this.sentinel && !this.sentinel.released) {
         el.wakeBadgeText.textContent = 'AWAKE ON';
-        el.wakeDetailText.textContent =
-          'Screen Wake Lock API가 활성화되어 화면 자동 잠금이 차단되고 있습니다. 백그라운드 복귀 시에도 자동 재요청됩니다.';
+        el.wakeDetailText.textContent = t('wakeOnDetail');
       } else if (this.fallbackActive) {
         badge.classList.add('is-fallback');
         el.wakeBadgeText.textContent = 'AWAKE FB';
-        el.wakeDetailText.textContent =
-          `네이티브 Wake Lock이 제한되어(${this.lastReason}) 1px 무음/무화면 폴백 유지 모드가 작동 중입니다.`;
+        el.wakeDetailText.textContent = t('wakeFbDetail', { reason: this.lastReason });
       } else {
         badge.classList.add('is-off');
         el.wakeBadgeText.textContent = 'AWAKE OFF';
-        el.wakeDetailText.textContent =
-          `현재 화면 유지가 비활성 상태입니다(${this.lastReason}). 화면을 한 번 터치하거나 아래 버튼으로 다시 요청하세요.`;
+        el.wakeDetailText.textContent = t('wakeOffDetail', { reason: this.lastReason });
       }
     },
 
@@ -1472,7 +1485,7 @@
                     ${boardData.subText ? `<div class="board-sub-text">${escapeHTML(boardData.subText)}</div>` : ''}
                   </div>
                 </div>
-                <span class="board-tap-hint">TAP TO EDIT</span>
+                <span class="board-tap-hint">${escapeHTML(t('tapToEdit'))}</span>
               </div>
             </section>
           `;
@@ -1518,7 +1531,7 @@
                 <span class="pane-digits" data-role="digits">00:00</span>
                 <span class="pane-sub-digits" data-role="sub-digits" hidden>.00</span>
               </div>
-              <div class="pane-status-hint" data-role="hint">TAP TO START</div>
+              <div class="pane-status-hint" data-role="hint">${escapeHTML(t('tapToStart'))}</div>
             </div>
 
             <div class="pane-progress-track" data-role="progress-track">
@@ -1597,19 +1610,19 @@
 
       const secLeft = Math.ceil(rt.cdRemainingMs / 1000);
       if (rt.cdFinished) {
-        hintEl.textContent = 'DONE · TAP TO RESTART';
+        hintEl.textContent = t('doneTapRestart');
         liveDotEl.classList.add('is-idle');
       } else if (rt.running) {
         node.classList.add('is-running');
         if (secLeft <= 3 && secLeft > 0) {
           node.classList.add('is-warning');
-          hintEl.textContent = `${secLeft}s LEFT`;
+          hintEl.textContent = `${secLeft}${t('leftSuffix')}`;
         } else {
-          hintEl.textContent = 'RUNNING · TAP TO PAUSE';
+          hintEl.textContent = t('runningTapPause');
         }
       } else {
         liveDotEl.classList.add('is-idle');
-        hintEl.textContent = rt.cdRemainingMs < rt.cdTotalMs ? 'PAUSED · TAP TO RESUME' : 'TAP TO START';
+        hintEl.textContent = rt.cdRemainingMs < rt.cdTotalMs ? t('pausedTapResume') : t('tapToStart');
       }
     } else if (pane.type === 'stopwatch') {
       const parts = formatStopwatchParts(rt.swElapsedMs);
@@ -1631,9 +1644,9 @@
         const sp = formatStopwatchParts(latest.splitMs);
         hintEl.textContent = `LAP #${latest.num}  +${sp.main}${sp.sub}`;
       } else if (rt.running) {
-        hintEl.textContent = 'RUNNING · TAP TO PAUSE';
+        hintEl.textContent = t('runningTapPause');
       } else {
-        hintEl.textContent = rt.swElapsedMs > 0 ? 'PAUSED · TAP TO RESUME' : 'TAP TO START';
+        hintEl.textContent = rt.swElapsedMs > 0 ? t('pausedTapResume') : t('tapToStart');
       }
     } else if (pane.type === 'rounds') {
       const totalRounds = Math.max(1, pane.rounds || 8);
@@ -1651,7 +1664,7 @@
 
       const secLeft = Math.ceil(rt.intRemainingMs / 1000);
       if (rt.intPhase === 'done') {
-        hintEl.textContent = 'COMPLETE · TAP TO RESTART';
+        hintEl.textContent = t('completeTapRestart');
         liveDotEl.classList.add('is-idle');
       } else if (rt.running) {
         node.classList.add('is-running');
@@ -1661,13 +1674,13 @@
         }
         if (secLeft <= 3 && secLeft > 0) {
           node.classList.add('is-warning');
-          hintEl.textContent = `${rt.intPhase.toUpperCase()} · ${secLeft}s`;
+          hintEl.textContent = `${rt.intPhase.toUpperCase()} · ${secLeft}${t('leftSuffix')}`;
         } else {
           hintEl.textContent = `${rt.intPhase.toUpperCase()} · R ${rt.intRound} / ${totalRounds}`;
         }
       } else {
         liveDotEl.classList.add('is-idle');
-        hintEl.textContent = `READY · ${pane.workSec}s / ${pane.restSec}s × ${totalRounds}`;
+        hintEl.textContent = `${t('readyPrefix')} · ${pane.workSec}s / ${pane.restSec}s × ${totalRounds}`;
       }
     }
   }
@@ -1720,11 +1733,14 @@
       });
     });
 
+    const dotNames = getLangPack().dotNames || {};
+    const animNames = getLangPack().animNames || {};
+
     el.timerDotPickerGrid.innerHTML = DOT_ICONS.map(
       (ic) => `
         <button class="dot-choice" data-timer-dot-id="${ic.id}" type="button">
           ${renderDotMatrixSVG(ic.id)}
-          <span>${ic.name}</span>
+          <span>${escapeHTML(dotNames[ic.id] || ic.name)}</span>
         </button>
       `
     ).join('');
@@ -1740,7 +1756,7 @@
       (an) => `
         <button class="dot-anim-choice" data-timer-dot-anim-id="${an.id}" type="button">
           <span class="dot-anim-host" data-dot-anim="${an.id}">${renderDotAnimSVG(an.id)}</span>
-          <span>${an.name}</span>
+          <span>${escapeHTML(animNames[an.id] || an.name)}</span>
         </button>
       `
     ).join('');
@@ -1804,20 +1820,16 @@
     return Math.max(1, Math.min(359999, hrs * 3600 + mins * 60 + secs));
   }
 
-  function formatKoreanDuration(totalSec) {
+  function formatLocalizedDuration(totalSec) {
     const h = Math.floor(totalSec / 3600);
     const m = Math.floor((totalSec % 3600) / 60);
     const s = totalSec % 60;
-    const parts = [];
-    if (h > 0) parts.push(`${h}시간`);
-    if (m > 0) parts.push(`${m}분`);
-    if (s > 0 || parts.length === 0) parts.push(`${s}초`);
-    return parts.join(' ');
+    return getLangPack().durFmt(h, m, s);
   }
 
   function updateTimePreview() {
     const totalSec = readFlexibleCountdownSec();
-    el.cfgTimePreview.textContent = `설정 시간: ${formatCountdown(totalSec * 1000)} (${formatKoreanDuration(totalSec)})`;
+    el.cfgTimePreview.textContent = `${t('timePreviewPrefix')}: ${formatCountdown(totalSec * 1000)} (${formatLocalizedDuration(totalSec)})`;
   }
 
   function normalizeHMSInputs() {
@@ -1906,7 +1918,7 @@
     movePane(editingPaneIndex, -1);
     editingPaneIndex -= 1;
     syncPaneConfigModalUI();
-    showToast('블록을 위로 이동했습니다');
+    showToast(t('toastMovedUp'));
   });
 
   el.cfgMoveDownBtn.addEventListener('click', () => {
@@ -1914,7 +1926,7 @@
     movePane(editingPaneIndex, 1);
     editingPaneIndex += 1;
     syncPaneConfigModalUI();
-    showToast('블록을 아래로 이동했습니다');
+    showToast(t('toastMovedDown'));
   });
 
   el.savePaneConfigBtn.addEventListener('click', () => {
@@ -1964,7 +1976,7 @@
     saveState();
     renderPaneGrid();
     closeModal(el.paneConfigModal);
-    showToast('블록 설정이 적용되었습니다');
+    showToast(t('toastPaneSaved'));
   });
 
   /* ==========================================================================
@@ -1990,11 +2002,14 @@
       });
     });
 
+    const dotNames = getLangPack().dotNames || {};
+    const animNames = getLangPack().animNames || {};
+
     el.dotPickerGrid.innerHTML = DOT_ICONS.map(
       (ic) => `
         <button class="dot-choice" data-dot-id="${ic.id}" type="button">
           ${renderDotMatrixSVG(ic.id)}
-          <span>${ic.name}</span>
+          <span>${escapeHTML(dotNames[ic.id] || ic.name)}</span>
         </button>
       `
     ).join('');
@@ -2010,7 +2025,7 @@
       (an) => `
         <button class="dot-anim-choice" data-dot-anim-id="${an.id}" type="button">
           <span class="dot-anim-host" data-dot-anim="${an.id}">${renderDotAnimSVG(an.id)}</span>
-          <span>${an.name}</span>
+          <span>${escapeHTML(animNames[an.id] || an.name)}</span>
         </button>
       `
     ).join('');
@@ -2116,7 +2131,7 @@
 
   function openBoardEditorModal(paneIndex = 0) {
     editingBoardPaneIndex = paneIndex;
-    el.boardEditorTitle.textContent = `전광판 #${paneIndex + 1} 개별 설정 & 프리셋`;
+    el.boardEditorTitle.textContent = t('boardEditorTitle', { n: paneIndex + 1 });
     el.saveToPresetSlotToggle.checked = false;
     renderModalPresetSlots();
     loadPaneBoardIntoEditor();
@@ -2159,7 +2174,7 @@
         boardEditorDraft.imageData = canvas.toDataURL('image/jpeg', 0.82);
         boardEditorDraft.iconType = 'image';
         highlightBoardPickers();
-        showToast('커스텀 이미지가 로드되었습니다');
+        showToast(t('toastImageLoaded'));
       };
       img.src = reader.result;
     };
@@ -2210,11 +2225,53 @@
     saveState();
     renderPaneGrid();
     closeModal(el.boardEditorModal);
-    showToast(`전광판 #${editingBoardPaneIndex + 1} 설정이 적용되었습니다`);
+    showToast(t('toastBoardSaved', { n: editingBoardPaneIndex + 1 }));
   });
 
   /* ==========================================================================
-     Top Bar & Settings Modal (JSON Backup / Restore / Wake Lock)
+     Internationalization (Auto Device Default + ko / en / ja / zh / hi)
+     ========================================================================== */
+  function applyLanguage() {
+    const resolved = I18N.resolveLanguage(state.language);
+    const sysLang = I18N.detectSystemLanguage();
+    const pack = getLangPack();
+
+    document.documentElement.lang = resolved;
+
+    document.querySelectorAll('[data-i18n]').forEach((node) => {
+      const key = node.dataset.i18n;
+      node.textContent = t(key);
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((node) => {
+      const key = node.dataset.i18nPlaceholder;
+      node.placeholder = t(key);
+    });
+
+    document.querySelectorAll('[data-i18n-html]').forEach((node) => {
+      const key = node.dataset.i18nHtml;
+      node.innerHTML = t(key);
+    });
+
+    if (el.languageSelect) {
+      el.languageSelect.value = state.language || 'auto';
+    }
+    if (el.langCurrentHint) {
+      el.langCurrentHint.textContent = t('langCurrentHint', {
+        lang: (pack.langName && pack.langName[resolved]) || resolved,
+        sys: (pack.langName && pack.langName[sysLang]) || sysLang
+      });
+    }
+
+    buildTimerDesignPickers();
+    buildBoardPickers();
+    wakeManager.updateUI();
+    updateTimePreview();
+    renderPaneGrid();
+  }
+
+  /* ==========================================================================
+     Top Bar & Settings Modal (Language / JSON Backup / Restore / Wake Lock)
      ========================================================================== */
   function updateSoundUI() {
     el.soundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
@@ -2244,15 +2301,22 @@
     saveState();
     updateSoundUI();
     if (state.soundEnabled) playSound('lap');
-    showToast(state.soundEnabled ? '타이머 비프음 ON' : '타이머 무음 모드');
+    showToast(state.soundEnabled ? t('toastSoundOn') : t('toastSoundOff'));
   });
 
   function openSettingsModal() {
+    el.languageSelect.value = state.language || 'auto';
     el.oledShiftToggle.checked = Boolean(state.oledShiftEnabled);
     el.importJsonText.value = '';
     wakeManager.updateUI();
     openModal(el.settingsModal);
   }
+
+  el.languageSelect.addEventListener('change', () => {
+    state.language = el.languageSelect.value || 'auto';
+    saveState();
+    applyLanguage();
+  });
 
   el.settingsBtn.addEventListener('click', openSettingsModal);
 
@@ -2260,7 +2324,7 @@
     if (!wakeManager.sentinel) {
       const ok = await wakeManager.requestWakeLock();
       if (ok) {
-        showToast('화면 꺼짐 방지(Wake Lock) 활성화됨');
+        showToast(t('toastWakeOn'));
         return;
       }
     }
@@ -2269,16 +2333,16 @@
 
   el.retryWakeLockBtn.addEventListener('click', async () => {
     const ok = await wakeManager.requestWakeLock();
-    showToast(ok ? 'Wake Lock 활성화 성공' : 'Wake Lock 제한됨 — 폴백 유지 활성');
+    showToast(ok ? t('toastWakeOn') : t('toastWakeFallback'));
   });
 
   el.toggleFallbackBtn.addEventListener('click', () => {
     if (wakeManager.fallbackActive) {
       wakeManager.stopFallback();
-      showToast('폴백 유지 비활성화');
+      showToast(t('toastFallbackOff'));
     } else {
       wakeManager.startFallback();
-      showToast('1px 무음 폴백 유지 활성화');
+      showToast(t('toastFallbackOn'));
     }
   });
 
@@ -2300,18 +2364,18 @@
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast('JSON 백업 파일이 다운로드되었습니다');
+    showToast(t('toastJsonExported'));
   });
 
   el.copyJsonBtn.addEventListener('click', async () => {
     const payload = JSON.stringify(state, null, 2);
     try {
       await navigator.clipboard.writeText(payload);
-      showToast('백업 JSON이 클립보드에 복사되었습니다');
+      showToast(t('toastJsonCopied'));
     } catch (_) {
       el.importJsonText.value = payload;
       el.importJsonText.select();
-      showToast('아래 입력창에 JSON을 표시했습니다.');
+      showToast(t('toastJsonShown'));
     }
   });
 
@@ -2321,15 +2385,15 @@
       if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.presets)) {
         throw new Error('Invalid format');
       }
-      state = mergeState(createDefaultState(), parsed);
+      state = mergeState(createDefaultState(parsed.language || 'auto'), parsed);
       runtimeMap.clear();
       saveState();
       updateSoundUI();
-      renderPaneGrid();
+      applyLanguage();
       closeModal(el.settingsModal);
-      showToast('백업 데이터가 복원되었습니다');
+      showToast(t('toastJsonRestored'));
     } catch (_) {
-      showToast('복원 실패: 올바른 JSON인지 확인해 주세요');
+      showToast(t('toastJsonInvalid'));
     }
   }
 
@@ -2345,21 +2409,22 @@
   el.applyJsonTextBtn.addEventListener('click', () => {
     const raw = el.importJsonText.value.trim();
     if (!raw) {
-      showToast('복원할 JSON 텍스트를 입력해 주세요');
+      showToast(t('toastJsonEmpty'));
       return;
     }
     restoreFromJSON(raw);
   });
 
   el.resetAllBtn.addEventListener('click', () => {
-    if (!window.confirm('모든 분할 레이아웃, 타이머 설정, 전광판 프리셋을 초기값으로 되돌릴까요?')) return;
-    state = createDefaultState();
+    if (!window.confirm(t('confirmReset'))) return;
+    const keepLang = state.language || 'auto';
+    state = createDefaultState(keepLang);
     runtimeMap.clear();
     saveState();
     updateSoundUI();
-    renderPaneGrid();
+    applyLanguage();
     closeModal(el.settingsModal);
-    showToast('초기 설정으로 되돌렸습니다');
+    showToast(t('toastResetDone'));
   });
 
   /* ==========================================================================
@@ -2388,12 +2453,10 @@
   }
 
   function init() {
-    buildTimerDesignPickers();
-    buildBoardPickers();
     updateSoundUI();
     updateClock();
     setInterval(updateClock, 15000);
-    renderPaneGrid();
+    applyLanguage();
     wakeManager.requestWakeLock();
     registerServiceWorker();
   }

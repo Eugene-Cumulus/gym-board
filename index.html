@@ -29,60 +29,60 @@
     <!-- Ultra-Minimal Slim Top Bar -->
     <header class="top-bar">
       <div class="top-bar-left">
-        <button id="wakeBadgeBtn" class="wake-badge" type="button" title="화면 꺼짐 방지 상태">
+        <button id="wakeBadgeBtn" class="wake-badge" type="button" title="Wake Lock">
           <span class="wake-dot" id="wakeDot"></span>
           <span id="wakeBadgeText">AWAKE ON</span>
         </button>
-        <span id="clockChip" class="clock-chip" aria-label="현재 시각">00:00</span>
+        <span id="clockChip" class="clock-chip" aria-label="Clock">00:00</span>
       </div>
 
       <!-- 1 ~ 4 Split Layout Switcher -->
-      <div class="split-switcher" role="group" aria-label="화면 분할 수 선택">
-        <button class="split-btn" data-split="1" type="button" title="1분할">1</button>
-        <button class="split-btn active" data-split="2" type="button" title="2분할">2</button>
-        <button class="split-btn" data-split="3" type="button" title="3분할">3</button>
-        <button class="split-btn" data-split="4" type="button" title="4분할">4</button>
+      <div class="split-switcher" role="group" aria-label="Split Layout">
+        <button class="split-btn" data-split="1" type="button">1</button>
+        <button class="split-btn active" data-split="2" type="button">2</button>
+        <button class="split-btn" data-split="3" type="button">3</button>
+        <button class="split-btn" data-split="4" type="button">4</button>
       </div>
 
       <div class="top-bar-right">
-        <button id="soundToggleBtn" class="icon-btn" type="button" aria-label="소리 토글" title="비프음 켜기/끄기">
+        <button id="soundToggleBtn" class="icon-btn" type="button" aria-label="Sound">
           <span id="soundIcon" aria-hidden="true">🔊</span>
         </button>
-        <button id="settingsBtn" class="icon-btn" type="button" aria-label="설정 열기" title="설정 및 백업">
+        <button id="settingsBtn" class="icon-btn" type="button" aria-label="Settings">
           <span aria-hidden="true">⚙</span>
         </button>
       </div>
     </header>
 
     <!-- Dynamic 1~4 Split Full-Bleed Modular Workspace -->
-    <main class="pane-grid" id="paneGrid" data-count="2" aria-label="모듈 워크스페이스">
+    <main class="pane-grid" id="paneGrid" data-count="2" aria-label="Workspace">
       <!-- Panes are dynamically rendered here by app.js -->
     </main>
   </div>
 
-  <!-- MODAL 1: Pane Timer / Module Config Modal (Minimalist Tile Style) -->
+  <!-- MODAL 1: Pane Timer / Module Config Modal -->
   <div id="paneConfigModal" class="modal-backdrop" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="paneConfigTitle">
       <div class="modal-header">
-        <h2 id="paneConfigTitle">블록 설정</h2>
-        <button class="modal-close" data-close-modal="paneConfigModal" type="button" aria-label="닫기">✕</button>
+        <h2 id="paneConfigTitle" data-i18n="paneConfigTitle">블록 설정</h2>
+        <button class="modal-close" data-close-modal="paneConfigModal" type="button" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
         <!-- Module Type Picker -->
         <div class="field">
-          <span>모듈 종류</span>
+          <span data-i18n="moduleType">모듈 종류</span>
           <div class="seg-grid-4" id="paneTypeGrid">
-            <button class="seg-btn" data-pane-type="countdown" type="button">카운트다운</button>
-            <button class="seg-btn" data-pane-type="stopwatch" type="button">스톱워치</button>
-            <button class="seg-btn" data-pane-type="rounds" type="button">라운드</button>
-            <button class="seg-btn" data-pane-type="board" type="button">전광판</button>
+            <button class="seg-btn" data-pane-type="countdown" data-i18n="typeCountdown" type="button">카운트다운</button>
+            <button class="seg-btn" data-pane-type="stopwatch" data-i18n="typeStopwatch" type="button">스톱워치</button>
+            <button class="seg-btn" data-pane-type="rounds" data-i18n="typeRounds" type="button">라운드</button>
+            <button class="seg-btn" data-pane-type="board" data-i18n="typeBoard" type="button">전광판</button>
           </div>
         </div>
 
-        <!-- Countdown Config (Reference-inspired H / M / S tiles + quick presets) -->
+        <!-- Countdown Config -->
         <div id="cfgCountdownSection" class="cfg-section">
           <div class="field">
-            <span>빠른 시간 프리셋</span>
+            <span data-i18n="quickTimePresets">빠른 시간 프리셋</span>
             <div class="preset-chips-5">
               <button class="chip-btn" data-quick-sec="60" type="button">1:00</button>
               <button class="chip-btn" data-quick-sec="90" type="button">1:30</button>
@@ -95,24 +95,24 @@
           <div class="hms-tile-grid">
             <label class="hms-tile">
               <input id="cfgHours" type="number" min="0" max="99" value="0" inputmode="numeric" />
-              <span>hours</span>
+              <span data-i18n="unitHours">시간</span>
             </label>
             <label class="hms-tile">
               <input id="cfgMinutes" type="number" min="0" max="5999" value="1" inputmode="numeric" />
-              <span>minutes</span>
+              <span data-i18n="unitMinutes">분</span>
             </label>
             <label class="hms-tile">
               <input id="cfgSeconds" type="number" min="0" max="359999" value="30" inputmode="numeric" />
-              <span>seconds</span>
+              <span data-i18n="unitSeconds">초</span>
             </label>
           </div>
-          <div class="hms-preview" id="cfgTimePreview">설정 시간: 01:30 (60분 → 1시간 자동 변환)</div>
+          <div class="hms-preview" id="cfgTimePreview">01:30</div>
         </div>
 
         <!-- Rounds / Interval Config -->
         <div id="cfgRoundsSection" class="cfg-section" hidden>
           <div class="field">
-            <span>빠른 인터벌 프리셋</span>
+            <span data-i18n="quickIntervalPresets">빠른 인터벌 프리셋</span>
             <div class="preset-chips-3">
               <button class="chip-btn" data-quick-round="tabata" type="button">Tabata 20/10×8</button>
               <button class="chip-btn" data-quick-round="emom" type="button">EMOM 60/0×10</button>
@@ -122,27 +122,27 @@
           <div class="hms-tile-grid">
             <label class="hms-tile">
               <input id="cfgWorkSec" type="number" min="5" max="3600" value="20" inputmode="numeric" />
-              <span>work (s)</span>
+              <span data-i18n="unitWork">운동 (초)</span>
             </label>
             <label class="hms-tile">
               <input id="cfgRestSec" type="number" min="0" max="3600" value="10" inputmode="numeric" />
-              <span>rest (s)</span>
+              <span data-i18n="unitRest">휴식 (초)</span>
             </label>
             <label class="hms-tile">
               <input id="cfgRoundsCount" type="number" min="1" max="99" value="8" inputmode="numeric" />
-              <span>rounds</span>
+              <span data-i18n="unitRounds">라운드</span>
             </label>
           </div>
         </div>
 
         <!-- Stopwatch Info -->
         <div id="cfgStopwatchSection" class="cfg-section" hidden>
-          <p class="helper-text">블록을 터치하면 시작/일시정지됩니다. 우측 상단 ↺ 버튼으로 초기화하고, 실행 중 L 버튼으로 랩타임을 기록할 수 있습니다.</p>
+          <p class="helper-text" data-i18n="stopwatchHelp"></p>
         </div>
 
         <!-- Board Hint -->
         <div id="cfgBoardSection" class="cfg-section" hidden>
-          <p class="helper-text">전광판 모듈은 화면에서 전광판 영역을 직접 터치하면 5개 프리셋 선택 및 문구/아이콘/이미지 편집 창이 열립니다.</p>
+          <p class="helper-text" data-i18n="boardHelp"></p>
         </div>
 
         <!-- Timer Design Customization (Countdown / Stopwatch / Rounds) -->
@@ -150,66 +150,66 @@
           <div class="divider-line" style="margin-bottom:10px;"></div>
 
           <label class="field">
-            <span>타이머 라벨 (상단 배지)</span>
-            <input id="cfgPaneLabel" type="text" maxlength="24" placeholder="비워두면 기본명 (예: SQUAT REST)" />
+            <span data-i18n="timerLabelField">타이머 라벨 (상단 배지)</span>
+            <input id="cfgPaneLabel" type="text" maxlength="24" data-i18n-placeholder="timerLabelPlaceholder" placeholder="" />
           </label>
 
           <div class="form-grid-2" style="margin-top:10px;">
             <label class="field">
-              <span>숫자 컬러</span>
+              <span data-i18n="digitColor">숫자 컬러</span>
               <select id="cfgDigitColor">
-                <option value="auto">테마 기본 (Auto)</option>
-                <option value="green">네온 그린 (Green)</option>
-                <option value="amber">네온 앰버 (Amber)</option>
-                <option value="white">퓨어 화이트 (White)</option>
-                <option value="cyan">일렉트릭 시안 (Cyan)</option>
-                <option value="red">경고 레드 (Red)</option>
+                <option value="auto" data-i18n="colorAuto"></option>
+                <option value="green" data-i18n="colorGreen"></option>
+                <option value="amber" data-i18n="colorAmber"></option>
+                <option value="white" data-i18n="colorWhite"></option>
+                <option value="cyan" data-i18n="colorCyan"></option>
+                <option value="red" data-i18n="colorRed"></option>
               </select>
             </label>
             <label class="field">
-              <span>숫자 크기</span>
+              <span data-i18n="digitSize">숫자 크기</span>
               <select id="cfgTimerSize">
-                <option value="sm">보통 (Compact)</option>
-                <option value="md">크게 (Large)</option>
-                <option value="lg">초대형 (XL)</option>
+                <option value="sm" data-i18n="sizeSm"></option>
+                <option value="md" data-i18n="sizeMd"></option>
+                <option value="lg" data-i18n="sizeLg"></option>
               </select>
             </label>
           </div>
 
           <div class="form-grid-2" style="margin-top:10px;">
             <label class="field">
-              <span>숫자 정렬</span>
+              <span data-i18n="digitAlign">숫자 정렬</span>
               <select id="cfgTimerAlign">
-                <option value="center">중앙 정렬 (Center)</option>
-                <option value="left">좌측 정렬 (Left)</option>
-                <option value="right">우측 정렬 (Right)</option>
+                <option value="center" data-i18n="alignCenter"></option>
+                <option value="left" data-i18n="alignLeft"></option>
+                <option value="right" data-i18n="alignRight"></option>
               </select>
             </label>
             <label class="field">
-              <span>디스플레이 스타일</span>
+              <span data-i18n="displayStyle">디스플레이 스타일</span>
               <select id="cfgTimerStyle">
-                <option value="clean">고대비 네온 (Clean)</option>
-                <option value="led">전체 LED 도트 매트릭스</option>
+                <option value="clean" data-i18n="styleClean"></option>
+                <option value="led" data-i18n="styleLed"></option>
               </select>
             </label>
           </div>
 
           <label class="field" style="margin-top:10px;">
-            <span>모션 효과</span>
+            <span data-i18n="motionEffect">모션 효과</span>
             <select id="cfgTimerEffect">
-              <option value="none">고정 (없음)</option>
-              <option value="pulse">네온 숨쉬기 (Pulse)</option>
-              <option value="scan">LED 스캔라인 (Scan)</option>
+              <option value="none" data-i18n="effectNone"></option>
+              <option value="pulse" data-i18n="effectPulse"></option>
+              <option value="scan" data-i18n="effectScan"></option>
             </select>
           </label>
 
           <div class="field" style="margin-top:10px;">
-            <span>타이머 아이콘 (선택)</span>
+            <span data-i18n="timerIconField">타이머 아이콘 (선택)</span>
             <div class="icon-type-tabs icon-type-tabs-4" id="timerIconTypeTabs">
-              <button class="chip-btn active" data-timer-icon-type="none" type="button">없음</button>
-              <button class="chip-btn" data-timer-icon-type="emoji" type="button">이모지</button>
-              <button class="chip-btn" data-timer-icon-type="dot" type="button">도트 아이콘</button>
-              <button class="chip-btn" data-timer-icon-type="dotAnim" type="button">도트 애니</button>
+              <button class="chip-btn active" data-timer-icon-type="none" data-i18n="iconNone" type="button">없음</button>
+              <button class="chip-btn" data-timer-icon-type="emoji" data-i18n="iconEmoji" type="button">이모지</button>
+              <button class="chip-btn" data-timer-icon-type="dot" data-i18n="iconDot" type="button">도트 아이콘</button>
+              <button class="chip-btn" data-timer-icon-type="dotAnim" data-i18n="iconDotAnim" type="button">도트 애니</button>
             </div>
 
             <div id="timerEmojiPanel" class="icon-picker-panel" hidden>
@@ -227,47 +227,47 @@
           </div>
         </div>
 
-        <!-- Block Color Theme Picker (OLED Black + Reference Color Blocks) -->
+        <!-- Block Color Theme Picker -->
         <div class="field">
-          <span>블록 배경 컬러</span>
+          <span data-i18n="blockBgColor">블록 배경 컬러</span>
           <div class="theme-swatch-row" id="paneThemeRow">
-            <button class="swatch-btn" data-theme="black" type="button" title="OLED 블랙" style="--sw:#000000; --sw-ring:#39ff14;"></button>
-            <button class="swatch-btn" data-theme="teal" type="button" title="딥 틸" style="--sw:#1f7a74; --sw-ring:#5ef2e6;"></button>
-            <button class="swatch-btn" data-theme="crimson" type="button" title="크림슨" style="--sw:#c9184a; --sw-ring:#ff7597;"></button>
-            <button class="swatch-btn" data-theme="ocean" type="button" title="오션 블루" style="--sw:#168aad; --sw-ring:#76d9f7;"></button>
-            <button class="swatch-btn" data-theme="amber" type="button" title="다크 앰버" style="--sw:#7a4900; --sw-ring:#ffb000;"></button>
-            <button class="swatch-btn" data-theme="forest" type="button" title="다크 그린" style="--sw:#124e2b; --sw-ring:#39ff14;"></button>
+            <button class="swatch-btn" data-theme="black" type="button" title="OLED Black" style="--sw:#000000; --sw-ring:#39ff14;"></button>
+            <button class="swatch-btn" data-theme="teal" type="button" title="Deep Teal" style="--sw:#1f7a74; --sw-ring:#5ef2e6;"></button>
+            <button class="swatch-btn" data-theme="crimson" type="button" title="Crimson" style="--sw:#c9184a; --sw-ring:#ff7597;"></button>
+            <button class="swatch-btn" data-theme="ocean" type="button" title="Ocean Blue" style="--sw:#168aad; --sw-ring:#76d9f7;"></button>
+            <button class="swatch-btn" data-theme="amber" type="button" title="Dark Amber" style="--sw:#7a4900; --sw-ring:#ffb000;"></button>
+            <button class="swatch-btn" data-theme="forest" type="button" title="Dark Green" style="--sw:#124e2b; --sw-ring:#39ff14;"></button>
           </div>
         </div>
 
-        <!-- Position Move Buttons inside Config too -->
+        <!-- Position Move Buttons -->
         <div class="field">
-          <span>위치 순서 이동</span>
+          <span data-i18n="positionOrder">위치 순서 이동</span>
           <div class="inline-actions-2">
-            <button id="cfgMoveUpBtn" class="chip-btn" type="button">▲ 위로 이동</button>
-            <button id="cfgMoveDownBtn" class="chip-btn" type="button">▼ 아래로 이동</button>
+            <button id="cfgMoveUpBtn" class="chip-btn" data-i18n="moveUp" type="button">▲ 위로 이동</button>
+            <button id="cfgMoveDownBtn" class="chip-btn" data-i18n="moveDown" type="button">▼ 아래로 이동</button>
           </div>
         </div>
       </div>
       <div class="modal-footer">
-        <button class="ctrl-btn ctrl-secondary" data-close-modal="paneConfigModal" type="button">취소</button>
-        <button id="savePaneConfigBtn" class="ctrl-btn ctrl-primary" type="button">적용</button>
+        <button class="ctrl-btn ctrl-secondary" data-close-modal="paneConfigModal" data-i18n="cancel" type="button">취소</button>
+        <button id="savePaneConfigBtn" class="ctrl-btn ctrl-primary" data-i18n="apply" type="button">적용</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: Unified Signboard Preset Selector & Editor Modal (Opens on Board Tap) -->
+  <!-- MODAL 2: Independent Per-Pane Signboard Preset Selector & Editor Modal -->
   <div id="boardEditorModal" class="modal-backdrop" hidden>
     <div class="modal-card modal-card-lg" role="dialog" aria-modal="true" aria-labelledby="boardEditorTitle">
       <div class="modal-header">
-        <h2 id="boardEditorTitle">전광판 프리셋 선택 &amp; 편집</h2>
-        <button class="modal-close" data-close-modal="boardEditorModal" type="button" aria-label="닫기">✕</button>
+        <h2 id="boardEditorTitle">전광판 개별 설정 &amp; 프리셋</h2>
+        <button class="modal-close" data-close-modal="boardEditorModal" type="button" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
         <!-- 5 One-Touch Preset Selector Strip -->
         <div class="field">
-          <span>프리셋 불러오기 (현재 선택한 전광판에만 개별 적용)</span>
-          <div class="modal-preset-slots" id="modalPresetSlots" role="radiogroup" aria-label="전광판 프리셋 선택">
+          <span data-i18n="presetSelectHint">프리셋 불러오기 (현재 선택한 전광판에만 개별 적용)</span>
+          <div class="modal-preset-slots" id="modalPresetSlots" role="radiogroup" aria-label="Presets">
             <!-- Populated by app.js -->
           </div>
         </div>
@@ -276,82 +276,82 @@
 
         <div class="form-grid-2">
           <label class="field">
-            <span>프리셋 이름</span>
-            <input id="editSlotLabel" type="text" maxlength="16" placeholder="예: 중량중" />
+            <span data-i18n="presetNameField">프리셋 이름</span>
+            <input id="editSlotLabel" type="text" maxlength="16" data-i18n-placeholder="presetNamePlaceholder" placeholder="" />
           </label>
           <label class="field">
-            <span>상단 태그 배지</span>
-            <input id="editTagText" type="text" maxlength="24" placeholder="예: HEAVY SET" />
+            <span data-i18n="topTagField">상단 태그 배지</span>
+            <input id="editTagText" type="text" maxlength="24" data-i18n-placeholder="topTagPlaceholder" placeholder="" />
           </label>
         </div>
 
         <label class="field">
-          <span>메인 전광판 문구</span>
-          <input id="editMainText" type="text" maxlength="80" placeholder="멀리서 보일 핵심 문구" />
+          <span data-i18n="mainTextField">메인 전광판 문구</span>
+          <input id="editMainText" type="text" maxlength="80" data-i18n-placeholder="mainTextPlaceholder" placeholder="" />
         </label>
 
         <label class="field">
-          <span>서브 안내 문구</span>
-          <textarea id="editSubText" rows="2" maxlength="140" placeholder="보조 설명 문구"></textarea>
+          <span data-i18n="subTextField">서브 안내 문구</span>
+          <textarea id="editSubText" rows="2" maxlength="140" data-i18n-placeholder="subTextPlaceholder" placeholder=""></textarea>
         </label>
 
         <div class="form-grid-2">
           <label class="field">
-            <span>강조 컬러</span>
+            <span data-i18n="accentColorField">강조 컬러</span>
             <select id="editAccentColor">
-              <option value="amber">네온 앰버 (Amber)</option>
-              <option value="green">네온 그린 (Green)</option>
-              <option value="white">퓨어 화이트 (White)</option>
-              <option value="red">경고 레드 (Red)</option>
-              <option value="cyan">일렉트릭 시안 (Cyan)</option>
+              <option value="amber" data-i18n="colorAmber"></option>
+              <option value="green" data-i18n="colorGreen"></option>
+              <option value="white" data-i18n="colorWhite"></option>
+              <option value="red" data-i18n="colorRed"></option>
+              <option value="cyan" data-i18n="colorCyan"></option>
             </select>
           </label>
           <label class="field">
-            <span>글자 크기</span>
+            <span data-i18n="fontSizeField">글자 크기</span>
             <select id="editFontSize">
-              <option value="sm">보통 (Compact)</option>
-              <option value="md">크게 (Large)</option>
-              <option value="lg">초대형 (XL)</option>
+              <option value="sm" data-i18n="sizeSm"></option>
+              <option value="md" data-i18n="sizeMd"></option>
+              <option value="lg" data-i18n="sizeLg"></option>
             </select>
           </label>
         </div>
 
         <div class="form-grid-2">
           <label class="field">
-            <span>문구 정렬</span>
+            <span data-i18n="textAlignField">문구 정렬</span>
             <select id="editTextAlign">
-              <option value="center">중앙 정렬 (Center)</option>
-              <option value="left">좌측 정렬 (Left)</option>
-              <option value="right">우측 정렬 (Right)</option>
+              <option value="center" data-i18n="alignCenter"></option>
+              <option value="left" data-i18n="alignLeft"></option>
+              <option value="right" data-i18n="alignRight"></option>
             </select>
           </label>
           <label class="field">
-            <span>전광판 스타일</span>
+            <span data-i18n="boardStyleField">전광판 스타일</span>
             <select id="editDisplayStyle">
-              <option value="clean">고대비 네온 (Clean)</option>
-              <option value="led">전체 LED 도트 매트릭스</option>
+              <option value="clean" data-i18n="styleClean"></option>
+              <option value="led" data-i18n="styleLed"></option>
             </select>
           </label>
         </div>
 
         <label class="field">
-          <span>모션 / 애니메이션 효과</span>
+          <span data-i18n="boardEffectField">모션 / 애니메이션 효과</span>
           <select id="editBoardEffect">
-            <option value="none">고정 (없음)</option>
-            <option value="marquee">전광판 스크롤 (Marquee)</option>
-            <option value="pulse">네온 숨쉬기 (Pulse)</option>
-            <option value="scan">LED 스캔라인 (Scan)</option>
+            <option value="none" data-i18n="effectNone"></option>
+            <option value="marquee" data-i18n="effectMarquee"></option>
+            <option value="pulse" data-i18n="effectPulse"></option>
+            <option value="scan" data-i18n="effectScan"></option>
           </select>
         </label>
 
         <!-- Icon / Dot-Matrix / Dot Animation / Custom Image -->
         <div class="field">
-          <span>아이콘 / 도트 애니메이션 / 커스텀 이미지</span>
+          <span data-i18n="boardIconField">아이콘 / 도트 애니메이션 / 커스텀 이미지</span>
           <div class="icon-type-tabs icon-type-tabs-4" id="iconTypeTabs">
-            <button class="chip-btn active" data-icon-type="emoji" type="button">이모지</button>
-            <button class="chip-btn" data-icon-type="dot" type="button">도트 아이콘</button>
-            <button class="chip-btn" data-icon-type="dotAnim" type="button">도트 애니</button>
-            <button class="chip-btn" data-icon-type="image" type="button">이미지</button>
+            <button class="chip-btn active" data-icon-type="emoji" data-i18n="iconEmoji" type="button">이모지</button>
+            <button class="chip-btn" data-icon-type="dot" data-i18n="iconDot" type="button">도트 아이콘</button>
+            <button class="chip-btn" data-icon-type="dotAnim" data-i18n="iconDotAnim" type="button">도트 애니</button>
+            <button class="chip-btn" data-icon-type="image" data-i18n="iconImage" type="button">이미지</button>
           </div>
 
           <div id="emojiPickerPanel" class="icon-picker-panel">
@@ -369,88 +369,98 @@
 
           <div id="imagePickerPanel" class="icon-picker-panel" hidden>
             <div class="image-upload-box">
-              <img id="editImagePreview" class="upload-preview" alt="업로드 미리보기" hidden />
+              <img id="editImagePreview" class="upload-preview" alt="Preview" hidden />
               <div class="upload-actions">
                 <label class="chip-btn upload-label">
-                  이미지 선택
+                  <span data-i18n="chooseImage">이미지 선택</span>
                   <input id="editImageFile" type="file" accept="image/*" hidden />
                 </label>
-                <button id="clearImageBtn" class="chip-btn" type="button">이미지 삭제</button>
+                <button id="clearImageBtn" class="chip-btn" data-i18n="clearImage" type="button">이미지 삭제</button>
               </div>
-              <p class="helper-text">이미지는 자동으로 리사이즈되어 기기(localStorage)에 Base64로 저장됩니다.</p>
+              <p class="helper-text" data-i18n="imageHelper"></p>
             </div>
           </div>
         </div>
+
         <label class="toggle-row">
-          <span>수정한 내용을 선택한 프리셋 슬롯에도 함께 저장</span>
+          <span data-i18n="saveToPresetToggle">수정한 내용을 선택한 프리셋 슬롯에도 함께 저장</span>
           <input id="saveToPresetSlotToggle" type="checkbox" />
         </label>
       </div>
       <div class="modal-footer">
-        <button class="ctrl-btn ctrl-secondary" data-close-modal="boardEditorModal" type="button">닫기</button>
-        <button id="savePresetBtn" class="ctrl-btn ctrl-primary" type="button">이 전광판에 적용</button>
+        <button class="ctrl-btn ctrl-secondary" data-close-modal="boardEditorModal" data-i18n="close" type="button">닫기</button>
+        <button id="savePresetBtn" class="ctrl-btn ctrl-primary" data-i18n="applyToThisBoard" type="button">이 전광판에 적용</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 3: Settings, Wake Lock & JSON Backup/Restore -->
+  <!-- MODAL 3: Settings, Language, Wake Lock & JSON Backup/Restore -->
   <div id="settingsModal" class="modal-backdrop" hidden>
     <div class="modal-card modal-card-lg" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="modal-header">
-        <h2 id="settingsTitle">설정 · 화면 유지 · 백업</h2>
-        <button class="modal-close" data-close-modal="settingsModal" type="button" aria-label="닫기">✕</button>
+        <h2 id="settingsTitle" data-i18n="settingsTitle">설정 · 언어 · 화면 유지 · 백업</h2>
+        <button class="modal-close" data-close-modal="settingsModal" type="button" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
+        <!-- Language Setting (Auto iPhone/System Default + ko/en/ja/zh/hi) -->
         <div class="info-card">
-          <div class="info-card-title">화면 꺼짐 방지 (Wake Lock)</div>
-          <p id="wakeDetailText" class="helper-text">상태 확인 중...</p>
+          <div class="info-card-title" data-i18n="langSectionTitle">언어 설정 (Language)</div>
+          <label class="field">
+            <select id="languageSelect">
+              <option value="auto" data-i18n="langAuto">자동 (기기 기본 언어)</option>
+              <option value="ko">한국어 (Korean)</option>
+              <option value="en">English</option>
+              <option value="ja">日本語 (Japanese)</option>
+              <option value="zh">中文 (Chinese)</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+            </select>
+          </label>
+          <p id="langCurrentHint" class="helper-text"></p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-title" data-i18n="wakeTitle">화면 꺼짐 방지 (Wake Lock)</div>
+          <p id="wakeDetailText" class="helper-text"></p>
           <div class="inline-actions">
-            <button id="retryWakeLockBtn" class="chip-btn" type="button">Wake Lock 다시 요청</button>
-            <button id="toggleFallbackBtn" class="chip-btn" type="button">폴백 유지 토글</button>
+            <button id="retryWakeLockBtn" class="chip-btn" data-i18n="wakeRetryBtn" type="button"></button>
+            <button id="toggleFallbackBtn" class="chip-btn" data-i18n="wakeFallbackBtn" type="button"></button>
           </div>
-          <p class="helper-text">
-            iOS 팁: 저전력 모드가 켜져 있으면 자동 잠금이 강제될 수 있습니다. Safari 공유 버튼 → <strong>홈 화면에 추가</strong>로 전체화면 앱처럼 사용하세요.
-          </p>
+          <p class="helper-text" data-i18n="wakeIosTip"></p>
         </div>
 
         <label class="toggle-row">
-          <span>OLED 번인 방지 미세 시프트 (3분 주기)</span>
+          <span data-i18n="oledShiftToggle">OLED 번인 방지 미세 시프트 (3분 주기)</span>
           <input id="oledShiftToggle" type="checkbox" />
         </label>
 
         <div class="info-card">
-          <div class="info-card-title">사용 팁 (미니멀 조작)</div>
-          <p class="helper-text">
-            • 상단 <strong>1 / 2 / 3 / 4</strong> 버튼으로 자유롭게 분할 수를 전환합니다.<br />
-            • 타이머 블록은 <strong>화면을 터치</strong>하면 바로 시작/일시정지됩니다.<br />
-            • 각 블록 우측 상단 <strong>↑ / ↓</strong> 버튼으로 위아래 순서를 바꿀 수 있습니다.<br />
-            • 전광판 영역을 <strong>터치</strong>하면 프리셋 선택 및 편집 화면이 열립니다.
-          </p>
+          <div class="info-card-title" data-i18n="tipsTitle">사용 팁 (미니멀 조작)</div>
+          <p class="helper-text" data-i18n-html="tipsHtml"></p>
         </div>
 
         <div class="info-card">
-          <div class="info-card-title">JSON 백업 &amp; 복원</div>
-          <p class="helper-text">분할 레이아웃, 각 타이머 설정, 전광판 프리셋과 업로드 이미지를 JSON으로 백업/복원합니다.</p>
+          <div class="info-card-title" data-i18n="backupTitle">JSON 백업 &amp; 복원</div>
+          <p class="helper-text" data-i18n="backupDesc"></p>
           <div class="inline-actions">
-            <button id="exportJsonBtn" class="chip-btn" type="button">JSON 다운로드</button>
-            <button id="copyJsonBtn" class="chip-btn" type="button">JSON 복사</button>
+            <button id="exportJsonBtn" class="chip-btn" data-i18n="exportJsonBtn" type="button"></button>
+            <button id="copyJsonBtn" class="chip-btn" data-i18n="copyJsonBtn" type="button"></button>
             <label class="chip-btn upload-label">
-              JSON 파일 불러오기
+              <span data-i18n="importJsonFileBtn"></span>
               <input id="importJsonFile" type="file" accept="application/json,.json" hidden />
             </label>
           </div>
           <label class="field" style="margin-top:8px;">
-            <span>또는 JSON 텍스트 붙여넣기 복원</span>
+            <span data-i18n="pasteJsonLabel"></span>
             <textarea id="importJsonText" rows="3" placeholder='{"version":2, ...}'></textarea>
           </label>
           <div class="inline-actions">
-            <button id="applyJsonTextBtn" class="chip-btn" type="button">텍스트 JSON 복원</button>
-            <button id="resetAllBtn" class="chip-btn chip-danger" type="button">전체 초기화</button>
+            <button id="applyJsonTextBtn" class="chip-btn" data-i18n="applyJsonTextBtn" type="button"></button>
+            <button id="resetAllBtn" class="chip-btn chip-danger" data-i18n="resetAllBtn" type="button"></button>
           </div>
         </div>
       </div>
       <div class="modal-footer">
-        <button class="ctrl-btn ctrl-primary" data-close-modal="settingsModal" type="button">완료</button>
+        <button class="ctrl-btn ctrl-primary" data-close-modal="settingsModal" data-i18n="done" type="button">완료</button>
       </div>
     </div>
   </div>
@@ -458,6 +468,7 @@
   <!-- Toast Notification (non-blocking) -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
+  <script src="./i18n.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

@@ -1,8 +1,9 @@
-const CACHE_NAME = 'gym-board-timer-v5';
+const CACHE_NAME = 'gym-board-timer-v6';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
+  './i18n.js',
   './app.js',
   './manifest.json',
   './icons/icon-192.png',
