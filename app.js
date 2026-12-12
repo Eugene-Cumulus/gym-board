@@ -3,7 +3,7 @@
 
   const STORAGE_KEY_V2 = 'gymBoardTimerState_v2';
   const STORAGE_KEY_V1 = 'gymBoardTimerState_v1';
-  const MAX_PRESETS = 10;
+  const MAX_PRESETS = 15;
   const IDLE_HIDE_MS = 3000;
   const I18N = window.GymI18n;
 
@@ -2130,9 +2130,9 @@
             id="addPresetSlotBtn"
             class="slot-btn slot-add-btn"
             type="button"
+            aria-label="ADD"
           >
-            <span class="slot-icon">＋</span>
-            <span class="slot-label">${escapeHTML(t('addPresetBtn'))}</span>
+            <span class="slot-label">ADD</span>
           </button>
         `
         : '';

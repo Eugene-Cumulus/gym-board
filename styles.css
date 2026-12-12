@@ -1559,6 +1559,10 @@ body.ui-idle-hidden .board-tap-hint {
 }
 
 .slot-btn.slot-add-btn .slot-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
   color: var(--neon-green);
 }
 
