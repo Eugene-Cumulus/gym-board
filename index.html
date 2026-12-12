@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Gym Board &amp; Timer</title>
+
+  <!-- iOS PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gym Board" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Hidden 1px video/canvas fallback container for iOS wake-lock fallback -->
+  <div id="wakeFallbackHost" class="sr-only-pixel" aria-hidden="true"></div>
+
+  <!-- Visual countdown flash overlay -->
+  <div id="flashOverlay" class="flash-overlay" aria-hidden="true"></div>
+
+  <div id="appShell" class="app-shell">
+    <!-- Top Compact Status Bar -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button id="wakeBadgeBtn" class="wake-badge" type="button" title="화면 꺼짐 방지 상태 확인">
+          <span class="wake-dot" id="wakeDot"></span>
+          <span id="wakeBadgeText">AWAKE ON</span>
+        </button>
+        <span id="clockChip" class="clock-chip" aria-label="현재 시각">00:00</span>
+      </div>
+
+      <div class="top-bar-right">
+        <button id="soundToggleBtn" class="icon-pill-btn" type="button" aria-label="소리 토글" title="비프음 켜기/끄기">
+          <span id="soundIcon" aria-hidden="true">🔊</span>
+          <span class="btn-mini-label" id="soundLabel">SFX</span>
+        </button>
+        <button id="boardExpandBtn" class="icon-pill-btn" type="button" aria-label="전광판 전체화면 토글" title="전광판 확대 모드">
+          <span aria-hidden="true">⛶</span>
+          <span class="btn-mini-label" id="expandLabel">BOARD</span>
+        </button>
+        <button id="settingsBtn" class="icon-pill-btn" type="button" aria-label="설정 열기" title="설정 및 백업">
+          <span aria-hidden="true">⚙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Responsive Split Workspace -->
+    <main class="workspace" id="workspace">
+      <!-- SECTION 1: LARGE DIGITAL TIMER (60% Portrait / Left Landscape) -->
+      <section class="panel timer-panel" id="timerPanel" aria-label="대형 타이머">
+        <!-- Mode Switcher -->
+        <div class="mode-tabs" role="tablist" aria-label="타이머 모드">
+          <button class="mode-tab active" data-mode="rest" role="tab" aria-selected="true" type="button">REST</button>
+          <button class="mode-tab" data-mode="stopwatch" role="tab" aria-selected="false" type="button">STOPWATCH</button>
+          <button class="mode-tab" data-mode="interval" role="tab" aria-selected="false" type="button">INTERVAL</button>
+        </div>
+
+        <!-- Status Line above digits (Phase / Round / Set) -->
+        <div class="timer-meta-row" id="timerMetaRow">
+          <span class="phase-pill" id="phasePill">REST COUNTDOWN</span>
+          <span class="round-info" id="roundInfo">READY</span>
+        </div>
+
+        <!-- Giant Tabular Numeric Readout -->
+        <div class="timer-display-wrap" id="timerDisplayWrap">
+          <div class="timer-digits" id="timerDigits" aria-live="off">01:30</div>
+          <div class="timer-sub-digits" id="timerSubDigits" hidden>.00</div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-track" id="progressTrack" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Mode-specific sub-controls -->
+        <!-- 1) REST Presets -->
+        <div class="sub-panel" id="restSubPanel">
+          <div class="preset-row" id="restPresetRow">
+            <button class="chip-btn" data-seconds="60" type="button">1:00</button>
+            <button class="chip-btn active" data-seconds="90" type="button">1:30</button>
+            <button class="chip-btn" data-seconds="120" type="button">2:00</button>
+            <button class="chip-btn" data-seconds="180" type="button">3:00</button>
+            <button class="chip-btn" data-seconds="300" type="button">5:00</button>
+            <button class="chip-btn chip-custom" id="customRestBtn" type="button">커스텀</button>
+          </div>
+        </div>
+
+        <!-- 2) STOPWATCH Laps -->
+        <div class="sub-panel" id="stopwatchSubPanel" hidden>
+          <div class="laps-header">
+            <span>LAP RECORDS</span>
+            <button id="clearLapsBtn" class="text-mini-btn" type="button">랩 초기화</button>
+          </div>
+          <ul class="laps-list" id="lapsList">
+            <li class="laps-empty">LAP 버튼을 눌러 세트/구간 시간을 기록하세요</li>
+          </ul>
+        </div>
+
+        <!-- 3) INTERVAL (EMOM / Tabata / Custom) -->
+        <div class="sub-panel" id="intervalSubPanel" hidden>
+          <div class="preset-row">
+            <button class="chip-btn active" data-interval-preset="tabata" type="button">Tabata 20/10×8</button>
+            <button class="chip-btn" data-interval-preset="emom" type="button">EMOM 60/0×10</button>
+            <button class="chip-btn" data-interval-preset="hiit" type="button">HIIT 40/20×8</button>
+            <button class="chip-btn chip-custom" id="customIntervalBtn" type="button">커스텀</button>
+          </div>
+        </div>
+
+        <!-- Large Sweat-Proof Primary Controls -->
+        <div class="timer-controls">
+          <button id="startPauseBtn" class="ctrl-btn ctrl-primary" type="button">START</button>
+          <button id="lapBtn" class="ctrl-btn ctrl-amber" type="button" hidden>LAP</button>
+          <button id="resetBtn" class="ctrl-btn ctrl-secondary" type="button">RESET</button>
+        </div>
+      </section>
+
+      <!-- SECTION 2: DIGITAL SIGNBOARD & PROFILE BOARD (40% Portrait / Right Landscape) -->
+      <section class="panel board-panel" id="boardPanel" aria-label="전광판 메시지 보드">
+        <!-- Mini Timer Bar (visible only in Board Expand Mode) -->
+        <div class="mini-timer-bar" id="miniTimerBar" hidden>
+          <div class="mini-timer-left">
+            <span class="mini-phase-dot" id="miniPhaseDot"></span>
+            <span class="mini-timer-digits" id="miniTimerDigits">01:30</span>
+            <span class="mini-timer-mode" id="miniTimerMode">REST</span>
+          </div>
+          <div class="mini-timer-actions">
+            <button id="miniStartPauseBtn" class="mini-ctrl-btn" type="button">START</button>
+            <button id="miniExitExpandBtn" class="mini-ctrl-btn mini-ctrl-ghost" type="button">축소</button>
+          </div>
+        </div>
+
+        <!-- Board Header -->
+        <div class="board-header">
+          <span class="board-tag" id="boardTag">SQUAT · RACK</span>
+          <div class="board-header-actions">
+            <button id="editCurrentPresetBtn" class="mini-action-btn" type="button">✎ 문구 편집</button>
+          </div>
+        </div>
+
+        <!-- Board Main LED Display Area -->
+        <div class="board-stage" id="boardStage" data-accent="amber" data-size="md">
+          <div class="board-visual" id="boardVisual" aria-hidden="true"></div>
+          <div class="board-copy">
+            <div class="board-main-wrap" id="boardMainWrap">
+              <div class="board-main-text" id="boardMainText">중량 훈련 중 · 3세트 남음</div>
+            </div>
+            <div class="board-sub-text" id="boardSubText">교대 사용 원하시면 편하게 말씀해 주세요!</div>
+          </div>
+        </div>
+
+        <!-- One-Touch Preset Slots (5 slots) -->
+        <div class="preset-slots" id="presetSlots" role="radiogroup" aria-label="전광판 프리셋 슬롯">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL 1: Custom Rest Time Modal -->
+  <div id="customRestModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="customRestTitle">
+      <div class="modal-header">
+        <h2 id="customRestTitle">커스텀 휴식 시간</h2>
+        <button class="modal-close" data-close-modal="customRestModal" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid-2">
+          <label class="field">
+            <span>분 (MIN)</span>
+            <input id="customRestMin" type="number" min="0" max="99" value="2" inputmode="numeric" />
+          </label>
+          <label class="field">
+            <span>초 (SEC)</span>
+            <input id="customRestSec" type="number" min="0" max="59" value="30" inputmode="numeric" />
+          </label>
+        </div>
+        <div class="quick-adjust-row">
+          <button class="chip-btn" data-add-sec="-30" type="button">-30초</button>
+          <button class="chip-btn" data-add-sec="-15" type="button">-15초</button>
+          <button class="chip-btn" data-add-sec="15" type="button">+15초</button>
+          <button class="chip-btn" data-add-sec="30" type="button">+30초</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="ctrl-btn ctrl-secondary" data-close-modal="customRestModal" type="button">취소</button>
+        <button id="applyCustomRestBtn" class="ctrl-btn ctrl-primary" type="button">적용</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Custom Interval Modal -->
+  <div id="customIntervalModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="customIntervalTitle">
+      <div class="modal-header">
+        <h2 id="customIntervalTitle">커스텀 인터벌 설정</h2>
+        <button class="modal-close" data-close-modal="customIntervalModal" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid-3">
+          <label class="field">
+            <span>운동 (초)</span>
+            <input id="intervalWorkSec" type="number" min="5" max="3600" value="40" inputmode="numeric" />
+          </label>
+          <label class="field">
+            <span>휴식 (초)</span>
+            <input id="intervalRestSec" type="number" min="0" max="3600" value="20" inputmode="numeric" />
+          </label>
+          <label class="field">
+            <span>라운드</span>
+            <input id="intervalRounds" type="number" min="1" max="99" value="8" inputmode="numeric" />
+          </label>
+        </div>
+        <p class="helper-text">EMOM은 휴식을 0초로, 운동을 60초로 설정하면 매 분마다 비프음과 함께 반복됩니다.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="ctrl-btn ctrl-secondary" data-close-modal="customIntervalModal" type="button">취소</button>
+        <button id="applyCustomIntervalBtn" class="ctrl-btn ctrl-primary" type="button">적용</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Board Preset Editor Modal -->
+  <div id="presetEditorModal" class="modal-backdrop" hidden>
+    <div class="modal-card modal-card-lg" role="dialog" aria-modal="true" aria-labelledby="presetEditorTitle">
+      <div class="modal-header">
+        <h2 id="presetEditorTitle">전광판 프리셋 편집</h2>
+        <button class="modal-close" data-close-modal="presetEditorModal" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>슬롯 라벨 (하단 버튼 이름)</span>
+          <input id="editSlotLabel" type="text" maxlength="16" placeholder="예: 중량중" />
+        </label>
+
+        <label class="field">
+          <span>상단 태그 배지</span>
+          <input id="editTagText" type="text" maxlength="24" placeholder="예: SQUAT · RACK" />
+        </label>
+
+        <label class="field">
+          <span>메인 전광판 문구</span>
+          <input id="editMainText" type="text" maxlength="80" placeholder="멀리서 보일 핵심 문구" />
+        </label>
+
+        <label class="field">
+          <span>서브 안내 문구</span>
+          <textarea id="editSubText" rows="2" maxlength="140" placeholder="보조 설명 문구"></textarea>
+        </label>
+
+        <div class="form-grid-2">
+          <label class="field">
+            <span>강조 컬러</span>
+            <select id="editAccentColor">
+              <option value="amber">네온 앰버 (Amber)</option>
+              <option value="green">네온 그린 (Green)</option>
+              <option value="white">퓨어 화이트 (White)</option>
+              <option value="red">경고 레드 (Red)</option>
+              <option value="cyan">일렉트릭 시안 (Cyan)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>글자 크기</span>
+            <select id="editFontSize">
+              <option value="sm">보통 (Compact)</option>
+              <option value="md">크게 (Large)</option>
+              <option value="lg">초대형 (XL)</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="toggle-row">
+          <span>전광판 스크롤 (Marquee) 효과</span>
+          <input id="editMarqueeToggle" type="checkbox" />
+        </label>
+
+        <!-- Icon / Pictogram / Custom Image Selector -->
+        <div class="field">
+          <span>아이콘 / 픽토그램 / 커스텀 로고</span>
+          <div class="icon-type-tabs" id="iconTypeTabs">
+            <button class="chip-btn active" data-icon-type="emoji" type="button">이모지</button>
+            <button class="chip-btn" data-icon-type="dot" type="button">도트 매트릭스</button>
+            <button class="chip-btn" data-icon-type="image" type="button">이미지 업로드</button>
+          </div>
+
+          <div id="emojiPickerPanel" class="icon-picker-panel">
+            <input id="editEmojiInput" type="text" maxlength="8" placeholder="🔥" />
+            <div class="emoji-quick-grid" id="emojiQuickGrid"></div>
+          </div>
+
+          <div id="dotPickerPanel" class="icon-picker-panel" hidden>
+            <div class="dot-picker-grid" id="dotPickerGrid"></div>
+          </div>
+
+          <div id="imagePickerPanel" class="icon-picker-panel" hidden>
+            <div class="image-upload-box">
+              <img id="editImagePreview" class="upload-preview" alt="업로드 미리보기" hidden />
+              <div class="upload-actions">
+                <label class="chip-btn upload-label">
+                  이미지 선택
+                  <input id="editImageFile" type="file" accept="image/*" hidden />
+                </label>
+                <button id="clearImageBtn" class="chip-btn" type="button">이미지 삭제</button>
+              </div>
+              <p class="helper-text">이미지는 자동으로 리사이즈되어 기기(localStorage)에 Base64로 저장됩니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="ctrl-btn ctrl-secondary" data-close-modal="presetEditorModal" type="button">취소</button>
+        <button id="savePresetBtn" class="ctrl-btn ctrl-primary" type="button">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Settings, Wake Lock Info & JSON Backup/Restore -->
+  <div id="settingsModal" class="modal-backdrop" hidden>
+    <div class="modal-card modal-card-lg" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-header">
+        <h2 id="settingsTitle">설정 · 화면 유지 · 백업</h2>
+        <button class="modal-close" data-close-modal="settingsModal" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-card" id="wakeStatusCard">
+          <div class="info-card-title">화면 꺼짐 방지 (Wake Lock)</div>
+          <p id="wakeDetailText" class="helper-text">상태 확인 중...</p>
+          <div class="inline-actions">
+            <button id="retryWakeLockBtn" class="chip-btn" type="button">Wake Lock 다시 요청</button>
+            <button id="toggleFallbackBtn" class="chip-btn" type="button">폴백 유지 토글</button>
+          </div>
+          <p class="helper-text" style="margin-top:8px;">
+            iOS 팁: 저전력 모드가 켜져 있으면 화면 잠금이 강제될 수 있습니다. Safari 공유 버튼 → <strong>홈 화면에 추가</strong>로 실행하면 노치/홈바가 최적화된 전체화면 앱으로 작동합니다.
+          </p>
+        </div>
+
+        <label class="toggle-row">
+          <span>OLED 번인 방지 미세 시프트 (3분 주기)</span>
+          <input id="oledShiftToggle" type="checkbox" />
+        </label>
+
+        <label class="toggle-row">
+          <span>프리셋 터치 시 타이머 즉시 시작</span>
+          <input id="autoStartPresetToggle" type="checkbox" />
+        </label>
+
+        <div class="info-card">
+          <div class="info-card-title">JSON 백업 &amp; 복원</div>
+          <p class="helper-text">모든 프리셋 문구, 업로드 이미지, 타이머 설정을 JSON으로 내보내거나 복원합니다.</p>
+          <div class="inline-actions">
+            <button id="exportJsonBtn" class="chip-btn" type="button">JSON 파일 다운로드</button>
+            <button id="copyJsonBtn" class="chip-btn" type="button">JSON 복사</button>
+            <label class="chip-btn upload-label">
+              JSON 파일 불러오기
+              <input id="importJsonFile" type="file" accept="application/json,.json" hidden />
+            </label>
+          </div>
+          <label class="field" style="margin-top:10px;">
+            <span>또는 JSON 직접 붙여넣기 복원</span>
+            <textarea id="importJsonText" rows="3" placeholder='{"version":1, ...}'></textarea>
+          </label>
+          <div class="inline-actions">
+            <button id="applyJsonTextBtn" class="chip-btn" type="button">텍스트 JSON 복원</button>
+            <button id="resetAllBtn" class="chip-btn chip-danger" type="button">전체 초기화</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="ctrl-btn ctrl-primary" data-close-modal="settingsModal" type="button">완료</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
