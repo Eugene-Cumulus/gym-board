@@ -723,6 +723,9 @@
           ...p,
           id: p.id || defaults.panes[idx].id
         };
+        if (!['md', 'lg', 'xl'].includes(base.fontSize)) {
+          base.fontSize = 'md';
+        }
         if (base.boardData && typeof base.boardData === 'object') {
           base.boardData = normalizeBoardPreset(base.boardData, defaults.presets[idx % defaults.presets.length]);
         }
@@ -1511,6 +1514,7 @@
             class="pane pane-timer"
             data-pane-id="${pane.id}"
             data-pane-index="${idx}"
+            data-type="${pane.type}"
             data-theme="${pane.theme || 'black'}"
             data-accent="${pane.digitColor || 'auto'}"
             data-size="${pane.fontSize || 'md'}"
@@ -1919,7 +1923,7 @@
 
     el.cfgPaneLabel.value = pane.label || '';
     el.cfgDigitColor.value = pane.digitColor || 'auto';
-    el.cfgTimerSize.value = pane.fontSize || 'md';
+    el.cfgTimerSize.value = ['md', 'lg', 'xl'].includes(pane.fontSize) ? pane.fontSize : 'md';
     el.cfgTimerAlign.value = pane.align || 'center';
     el.cfgTimerStyle.value = pane.displayStyle || 'clean';
     el.cfgTimerEffect.value = pane.effect || 'none';
