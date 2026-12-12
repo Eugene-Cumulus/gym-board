@@ -499,6 +499,16 @@
           workSec: 20,
           restSec: 10,
           rounds: 8,
+          label: '',
+          digitColor: 'auto',
+          fontSize: 'md',
+          align: 'center',
+          displayStyle: 'clean',
+          effect: 'none',
+          iconType: 'none',
+          emoji: '⏱️',
+          dotId: 'clock',
+          dotAnimId: 'flame-flicker',
           boardPresetIndex: 1
         },
         {
@@ -509,6 +519,16 @@
           workSec: 20,
           restSec: 10,
           rounds: 8,
+          label: '',
+          digitColor: 'auto',
+          fontSize: 'md',
+          align: 'center',
+          displayStyle: 'clean',
+          effect: 'none',
+          iconType: 'none',
+          emoji: '⏱️',
+          dotId: 'clock',
+          dotAnimId: 'barbell-lift',
           boardPresetIndex: 0
         },
         {
@@ -519,6 +539,16 @@
           workSec: 20,
           restSec: 10,
           rounds: 8,
+          label: '',
+          digitColor: 'auto',
+          fontSize: 'md',
+          align: 'center',
+          displayStyle: 'clean',
+          effect: 'none',
+          iconType: 'none',
+          emoji: '⏱️',
+          dotId: 'clock',
+          dotAnimId: 'pulse-heart',
           boardPresetIndex: 2
         },
         {
@@ -529,6 +559,16 @@
           workSec: 20,
           restSec: 10,
           rounds: 8,
+          label: '',
+          digitColor: 'auto',
+          fontSize: 'md',
+          align: 'center',
+          displayStyle: 'clean',
+          effect: 'none',
+          iconType: 'none',
+          emoji: '🔥',
+          dotId: 'fire',
+          dotAnimId: 'bolt-charge',
           boardPresetIndex: 3
         }
       ],
@@ -764,6 +804,21 @@
     cfgRoundsSection: document.getElementById('cfgRoundsSection'),
     cfgStopwatchSection: document.getElementById('cfgStopwatchSection'),
     cfgBoardSection: document.getElementById('cfgBoardSection'),
+    cfgTimerDesignSection: document.getElementById('cfgTimerDesignSection'),
+    cfgPaneLabel: document.getElementById('cfgPaneLabel'),
+    cfgDigitColor: document.getElementById('cfgDigitColor'),
+    cfgTimerSize: document.getElementById('cfgTimerSize'),
+    cfgTimerAlign: document.getElementById('cfgTimerAlign'),
+    cfgTimerStyle: document.getElementById('cfgTimerStyle'),
+    cfgTimerEffect: document.getElementById('cfgTimerEffect'),
+    timerIconTypeTabs: Array.from(document.querySelectorAll('#timerIconTypeTabs [data-timer-icon-type]')),
+    timerEmojiPanel: document.getElementById('timerEmojiPanel'),
+    cfgTimerEmojiInput: document.getElementById('cfgTimerEmojiInput'),
+    timerEmojiQuickGrid: document.getElementById('timerEmojiQuickGrid'),
+    timerDotPanel: document.getElementById('timerDotPanel'),
+    timerDotPickerGrid: document.getElementById('timerDotPickerGrid'),
+    timerDotAnimPanel: document.getElementById('timerDotAnimPanel'),
+    timerDotAnimPickerGrid: document.getElementById('timerDotAnimPickerGrid'),
     cfgHours: document.getElementById('cfgHours'),
     cfgMinutes: document.getElementById('cfgMinutes'),
     cfgSeconds: document.getElementById('cfgSeconds'),
@@ -1423,9 +1478,11 @@
           `;
         }
 
-        // Timer pane (countdown / stopwatch / rounds)
-        const typeLabel =
+        // Timer pane (countdown / stopwatch / rounds) with full design customization
+        const defaultTypeLabel =
           pane.type === 'countdown' ? 'COUNTDOWN' : pane.type === 'stopwatch' ? 'STOPWATCH' : 'ROUNDS';
+        const typeLabel = (pane.label && pane.label.trim()) ? pane.label.trim() : defaultTypeLabel;
+        const hasTimerIcon = pane.iconType && pane.iconType !== 'none';
 
         return `
           <section
@@ -1433,12 +1490,18 @@
             data-pane-id="${pane.id}"
             data-pane-index="${idx}"
             data-theme="${pane.theme || 'black'}"
-            aria-label="${typeLabel} 타이머"
+            data-accent="${pane.digitColor || 'auto'}"
+            data-size="${pane.fontSize || 'md'}"
+            data-align="${pane.align || 'center'}"
+            data-style="${pane.displayStyle || 'clean'}"
+            data-effect="${pane.effect || 'none'}"
+            aria-label="${escapeHTML(typeLabel)} 타이머"
           >
+            <div class="board-scanline" aria-hidden="true"></div>
             <div class="pane-bar">
               <button class="pane-label-pill" data-action="config-pane" type="button" title="타이머 설정">
                 <span class="pane-live-dot is-idle" data-role="live-dot"></span>
-                <span data-role="pane-title">${typeLabel}</span>
+                <span data-role="pane-title">${escapeHTML(typeLabel)}</span>
               </button>
               <div class="pane-actions">
                 ${pane.type === 'stopwatch' ? `<button class="pane-micro-btn" data-action="lap" type="button" aria-label="랩 기록" title="랩 기록">L</button>` : ''}
@@ -1450,6 +1513,7 @@
             </div>
 
             <div class="pane-body" data-action="toggle-timer" role="button" tabindex="0" aria-label="터치하여 타이머 시작 또는 일시정지">
+              ${hasTimerIcon ? `<div class="timer-visual">${renderPresetVisualHTML(pane)}</div>` : ''}
               <div class="timer-readout">
                 <span class="pane-digits" data-role="digits">00:00</span>
                 <span class="pane-sub-digits" data-role="sub-digits" hidden>.00</span>
@@ -1524,7 +1588,7 @@
       digitsEl.textContent = formatted;
       digitsEl.classList.toggle('is-long-time', formatted.length >= 7);
       subDigitsEl.hidden = true;
-      titleEl.textContent = 'COUNTDOWN';
+      titleEl.textContent = (pane.label && pane.label.trim()) ? pane.label.trim() : 'COUNTDOWN';
       const isIdleFull = !rt.running && !rt.cdFinished && rt.cdRemainingMs >= rt.cdTotalMs;
       progressTrackEl.hidden = isIdleFull;
 
@@ -1553,7 +1617,7 @@
       digitsEl.classList.toggle('is-long-time', parts.main.length >= 7);
       subDigitsEl.textContent = parts.sub;
       subDigitsEl.hidden = false;
-      titleEl.textContent = 'STOPWATCH';
+      titleEl.textContent = (pane.label && pane.label.trim()) ? pane.label.trim() : 'STOPWATCH';
       progressTrackEl.hidden = true;
 
       if (rt.running) {
@@ -1577,7 +1641,8 @@
       digitsEl.textContent = formatted;
       digitsEl.classList.toggle('is-long-time', formatted.length >= 7);
       subDigitsEl.hidden = true;
-      titleEl.textContent = `ROUNDS ${rt.intRound}/${totalRounds}`;
+      const roundsLabelBase = (pane.label && pane.label.trim()) ? pane.label.trim() : 'ROUNDS';
+      titleEl.textContent = `${roundsLabelBase} ${rt.intRound}/${totalRounds}`;
       const isRoundsIdleFull = !rt.running && rt.intPhase === 'work' && rt.intRound === 1 && rt.intRemainingMs >= rt.intPhaseTotalMs;
       progressTrackEl.hidden = isRoundsIdleFull;
 
@@ -1635,7 +1700,84 @@
      MODAL 1: Pane Timer / Module Config Modal
      ========================================================================== */
   let editingPaneIndex = 0;
-  let paneDraft = { type: 'countdown', theme: 'black' };
+  let paneDraft = {
+    type: 'countdown',
+    theme: 'black',
+    iconType: 'none',
+    dotId: 'clock',
+    dotAnimId: 'flame-flicker'
+  };
+
+  function buildTimerDesignPickers() {
+    el.timerEmojiQuickGrid.innerHTML = QUICK_EMOJIS.map(
+      (em) => `<button class="emoji-choice" data-timer-emoji="${em}" type="button">${em}</button>`
+    ).join('');
+
+    el.timerEmojiQuickGrid.querySelectorAll('.emoji-choice').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        el.cfgTimerEmojiInput.value = btn.dataset.timerEmoji;
+        highlightTimerIconPickers();
+      });
+    });
+
+    el.timerDotPickerGrid.innerHTML = DOT_ICONS.map(
+      (ic) => `
+        <button class="dot-choice" data-timer-dot-id="${ic.id}" type="button">
+          ${renderDotMatrixSVG(ic.id)}
+          <span>${ic.name}</span>
+        </button>
+      `
+    ).join('');
+
+    el.timerDotPickerGrid.querySelectorAll('.dot-choice').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        paneDraft.dotId = btn.dataset.timerDotId;
+        highlightTimerIconPickers();
+      });
+    });
+
+    el.timerDotAnimPickerGrid.innerHTML = DOT_ANIMATIONS.map(
+      (an) => `
+        <button class="dot-anim-choice" data-timer-dot-anim-id="${an.id}" type="button">
+          <span class="dot-anim-host" data-dot-anim="${an.id}">${renderDotAnimSVG(an.id)}</span>
+          <span>${an.name}</span>
+        </button>
+      `
+    ).join('');
+
+    el.timerDotAnimPickerGrid.querySelectorAll('.dot-anim-choice').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        paneDraft.dotAnimId = btn.dataset.timerDotAnimId;
+        highlightTimerIconPickers();
+      });
+    });
+  }
+
+  function highlightTimerIconPickers() {
+    el.timerIconTypeTabs.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.timerIconType === paneDraft.iconType);
+    });
+    el.timerEmojiPanel.hidden = paneDraft.iconType !== 'emoji';
+    el.timerDotPanel.hidden = paneDraft.iconType !== 'dot';
+    el.timerDotAnimPanel.hidden = paneDraft.iconType !== 'dotAnim';
+
+    el.timerEmojiQuickGrid.querySelectorAll('.emoji-choice').forEach((btn) => {
+      btn.classList.toggle('selected', btn.dataset.timerEmoji === el.cfgTimerEmojiInput.value.trim());
+    });
+    el.timerDotPickerGrid.querySelectorAll('.dot-choice').forEach((btn) => {
+      btn.classList.toggle('selected', btn.dataset.timerDotId === paneDraft.dotId);
+    });
+    el.timerDotAnimPickerGrid.querySelectorAll('.dot-anim-choice').forEach((btn) => {
+      btn.classList.toggle('selected', btn.dataset.timerDotAnimId === paneDraft.dotAnimId);
+    });
+  }
+
+  el.timerIconTypeTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      paneDraft.iconType = btn.dataset.timerIconType;
+      highlightTimerIconPickers();
+    });
+  });
 
   function syncPaneConfigModalUI() {
     el.paneTypeBtns.forEach((btn) => {
@@ -1648,9 +1790,11 @@
     el.cfgRoundsSection.hidden = paneDraft.type !== 'rounds';
     el.cfgStopwatchSection.hidden = paneDraft.type !== 'stopwatch';
     el.cfgBoardSection.hidden = paneDraft.type !== 'board';
+    el.cfgTimerDesignSection.hidden = paneDraft.type === 'board';
 
     el.cfgMoveUpBtn.disabled = editingPaneIndex <= 0;
     el.cfgMoveDownBtn.disabled = editingPaneIndex >= state.paneCount - 1;
+    highlightTimerIconPickers();
   }
 
   function readFlexibleCountdownSec() {
@@ -1695,7 +1839,10 @@
     const pane = state.panes[paneIndex];
     paneDraft = {
       type: pane.type || 'countdown',
-      theme: pane.theme || 'black'
+      theme: pane.theme || 'black',
+      iconType: pane.iconType || 'none',
+      dotId: pane.dotId || 'clock',
+      dotAnimId: pane.dotAnimId || 'flame-flicker'
     };
 
     const dur = Math.max(1, pane.durationSec || 90);
@@ -1707,6 +1854,14 @@
     el.cfgWorkSec.value = pane.workSec || 20;
     el.cfgRestSec.value = pane.restSec ?? 10;
     el.cfgRoundsCount.value = pane.rounds || 8;
+
+    el.cfgPaneLabel.value = pane.label || '';
+    el.cfgDigitColor.value = pane.digitColor || 'auto';
+    el.cfgTimerSize.value = pane.fontSize || 'md';
+    el.cfgTimerAlign.value = pane.align || 'center';
+    el.cfgTimerStyle.value = pane.displayStyle || 'clean';
+    el.cfgTimerEffect.value = pane.effect || 'none';
+    el.cfgTimerEmojiInput.value = pane.emoji || '⏱️';
 
     syncPaneConfigModalUI();
     openModal(el.paneConfigModal);
@@ -1783,6 +1938,18 @@
     pane.workSec = workSec;
     pane.restSec = restSec;
     pane.rounds = rounds;
+
+    // Timer Design Properties (saved independently per pane)
+    pane.label = el.cfgPaneLabel.value.trim();
+    pane.digitColor = el.cfgDigitColor.value || 'auto';
+    pane.fontSize = el.cfgTimerSize.value || 'md';
+    pane.align = el.cfgTimerAlign.value || 'center';
+    pane.displayStyle = el.cfgTimerStyle.value || 'clean';
+    pane.effect = el.cfgTimerEffect.value || 'none';
+    pane.iconType = paneDraft.iconType || 'none';
+    pane.emoji = el.cfgTimerEmojiInput.value.trim() || '⏱️';
+    pane.dotId = paneDraft.dotId || 'clock';
+    pane.dotAnimId = paneDraft.dotAnimId || 'flame-flicker';
 
     if (typeChanged && pane.type === 'board' && !pane.boardData) {
       const defaultIdx = editingPaneIndex % state.presets.length;
@@ -2221,6 +2388,7 @@
   }
 
   function init() {
+    buildTimerDesignPickers();
     buildBoardPickers();
     updateSoundUI();
     updateClock();

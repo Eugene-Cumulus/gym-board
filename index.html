@@ -145,6 +145,88 @@
           <p class="helper-text">전광판 모듈은 화면에서 전광판 영역을 직접 터치하면 5개 프리셋 선택 및 문구/아이콘/이미지 편집 창이 열립니다.</p>
         </div>
 
+        <!-- Timer Design Customization (Countdown / Stopwatch / Rounds) -->
+        <div id="cfgTimerDesignSection" class="cfg-section">
+          <div class="divider-line" style="margin-bottom:10px;"></div>
+
+          <label class="field">
+            <span>타이머 라벨 (상단 배지)</span>
+            <input id="cfgPaneLabel" type="text" maxlength="24" placeholder="비워두면 기본명 (예: SQUAT REST)" />
+          </label>
+
+          <div class="form-grid-2" style="margin-top:10px;">
+            <label class="field">
+              <span>숫자 컬러</span>
+              <select id="cfgDigitColor">
+                <option value="auto">테마 기본 (Auto)</option>
+                <option value="green">네온 그린 (Green)</option>
+                <option value="amber">네온 앰버 (Amber)</option>
+                <option value="white">퓨어 화이트 (White)</option>
+                <option value="cyan">일렉트릭 시안 (Cyan)</option>
+                <option value="red">경고 레드 (Red)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>숫자 크기</span>
+              <select id="cfgTimerSize">
+                <option value="sm">보통 (Compact)</option>
+                <option value="md">크게 (Large)</option>
+                <option value="lg">초대형 (XL)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-grid-2" style="margin-top:10px;">
+            <label class="field">
+              <span>숫자 정렬</span>
+              <select id="cfgTimerAlign">
+                <option value="center">중앙 정렬 (Center)</option>
+                <option value="left">좌측 정렬 (Left)</option>
+                <option value="right">우측 정렬 (Right)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>디스플레이 스타일</span>
+              <select id="cfgTimerStyle">
+                <option value="clean">고대비 네온 (Clean)</option>
+                <option value="led">전체 LED 도트 매트릭스</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field" style="margin-top:10px;">
+            <span>모션 효과</span>
+            <select id="cfgTimerEffect">
+              <option value="none">고정 (없음)</option>
+              <option value="pulse">네온 숨쉬기 (Pulse)</option>
+              <option value="scan">LED 스캔라인 (Scan)</option>
+            </select>
+          </label>
+
+          <div class="field" style="margin-top:10px;">
+            <span>타이머 아이콘 (선택)</span>
+            <div class="icon-type-tabs icon-type-tabs-4" id="timerIconTypeTabs">
+              <button class="chip-btn active" data-timer-icon-type="none" type="button">없음</button>
+              <button class="chip-btn" data-timer-icon-type="emoji" type="button">이모지</button>
+              <button class="chip-btn" data-timer-icon-type="dot" type="button">도트 아이콘</button>
+              <button class="chip-btn" data-timer-icon-type="dotAnim" type="button">도트 애니</button>
+            </div>
+
+            <div id="timerEmojiPanel" class="icon-picker-panel" hidden>
+              <input id="cfgTimerEmojiInput" type="text" maxlength="8" placeholder="⏱️" />
+              <div class="emoji-quick-grid" id="timerEmojiQuickGrid"></div>
+            </div>
+
+            <div id="timerDotPanel" class="icon-picker-panel" hidden>
+              <div class="dot-picker-grid" id="timerDotPickerGrid"></div>
+            </div>
+
+            <div id="timerDotAnimPanel" class="icon-picker-panel" hidden>
+              <div class="dot-anim-grid" id="timerDotAnimPickerGrid"></div>
+            </div>
+          </div>
+        </div>
+
         <!-- Block Color Theme Picker (OLED Black + Reference Color Blocks) -->
         <div class="field">
           <span>블록 배경 컬러</span>
