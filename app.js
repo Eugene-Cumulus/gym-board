@@ -1154,6 +1154,7 @@
      Independent Per-Pane Timer Runtime Engine
      ========================================================================== */
   const runtimeMap = new Map();
+  const lastTapTimeMap = new Map();
   let rafId = null;
 
   function createRuntime(pane) {
@@ -1493,7 +1494,11 @@
 
         // Timer pane (countdown / stopwatch / rounds) with full design customization
         const defaultTypeLabel =
-          pane.type === 'countdown' ? 'COUNTDOWN' : pane.type === 'stopwatch' ? 'STOPWATCH' : 'ROUNDS';
+          pane.type === 'countdown'
+            ? t('typeCountdown')
+            : pane.type === 'stopwatch'
+              ? t('typeStopwatch')
+              : t('typeRounds');
         const typeLabel = (pane.label && pane.label.trim()) ? pane.label.trim() : defaultTypeLabel;
         const hasTimerIcon = pane.iconType && pane.iconType !== 'none';
 
@@ -1568,7 +1573,21 @@
           e.stopPropagation();
           recordStopwatchLap(pane);
         } else if (action === 'toggle-timer') {
-          togglePaneTimer(pane);
+          if (pane.type === 'countdown') {
+            const now = performance.now();
+            const prev = lastTapTimeMap.get(pane.id) || 0;
+            if (prev > 0 && now - prev < 350) {
+              lastTapTimeMap.set(pane.id, 0);
+              resetPaneRuntime(pane);
+              playSound('lap');
+              showToast(t('toastCountdownReset', { time: formatCountdown((pane.durationSec || 90) * 1000) }));
+            } else {
+              lastTapTimeMap.set(pane.id, now);
+              togglePaneTimer(pane);
+            }
+          } else {
+            togglePaneTimer(pane);
+          }
         } else if (action === 'open-board') {
           openBoardEditorModal(idx);
         }
@@ -1601,7 +1620,7 @@
       digitsEl.textContent = formatted;
       digitsEl.classList.toggle('is-long-time', formatted.length >= 7);
       subDigitsEl.hidden = true;
-      titleEl.textContent = (pane.label && pane.label.trim()) ? pane.label.trim() : 'COUNTDOWN';
+      titleEl.textContent = (pane.label && pane.label.trim()) ? pane.label.trim() : t('typeCountdown');
       const isIdleFull = !rt.running && !rt.cdFinished && rt.cdRemainingMs >= rt.cdTotalMs;
       progressTrackEl.hidden = isIdleFull;
 
@@ -1630,7 +1649,7 @@
       digitsEl.classList.toggle('is-long-time', parts.main.length >= 7);
       subDigitsEl.textContent = parts.sub;
       subDigitsEl.hidden = false;
-      titleEl.textContent = (pane.label && pane.label.trim()) ? pane.label.trim() : 'STOPWATCH';
+      titleEl.textContent = (pane.label && pane.label.trim()) ? pane.label.trim() : t('typeStopwatch');
       progressTrackEl.hidden = true;
 
       if (rt.running) {
@@ -1654,7 +1673,7 @@
       digitsEl.textContent = formatted;
       digitsEl.classList.toggle('is-long-time', formatted.length >= 7);
       subDigitsEl.hidden = true;
-      const roundsLabelBase = (pane.label && pane.label.trim()) ? pane.label.trim() : 'ROUNDS';
+      const roundsLabelBase = (pane.label && pane.label.trim()) ? pane.label.trim() : t('typeRounds');
       titleEl.textContent = `${roundsLabelBase} ${rt.intRound}/${totalRounds}`;
       const isRoundsIdleFull = !rt.running && rt.intPhase === 'work' && rt.intRound === 1 && rt.intRemainingMs >= rt.intPhaseTotalMs;
       progressTrackEl.hidden = isRoundsIdleFull;
@@ -2231,12 +2250,66 @@
   /* ==========================================================================
      Internationalization (Auto Device Default + ko / en / ja / zh / hi)
      ========================================================================== */
+  function syncDefaultTextsToLanguage() {
+    const dp = getLangPack().defaultPresets;
+    let changed = false;
+
+    const matchDefaultIdx = (item) => {
+      if (!item) return -1;
+      // Match any language's built-in default preset text (or legacy v1/v2 Korean slot 4 text)
+      const idx = I18N.findMatchingDefaultPresetIndex(item.mainText, item.subText);
+      if (idx >= 0) return idx;
+      if (item.mainText === '프리웨이트 진행 중 · 금방 끝납니다') return 3;
+      return -1;
+    };
+
+    state.presets.forEach((preset) => {
+      const idx = matchDefaultIdx(preset);
+      if (idx >= 0 && dp[idx]) {
+        if (
+          preset.slotLabel !== dp[idx].slotLabel ||
+          preset.tag !== dp[idx].tag ||
+          preset.mainText !== dp[idx].mainText ||
+          preset.subText !== dp[idx].subText
+        ) {
+          preset.slotLabel = dp[idx].slotLabel;
+          preset.tag = dp[idx].tag;
+          preset.mainText = dp[idx].mainText;
+          preset.subText = dp[idx].subText;
+          changed = true;
+        }
+      }
+    });
+
+    state.panes.forEach((pane) => {
+      if (!pane.boardData) return;
+      const idx = matchDefaultIdx(pane.boardData);
+      if (idx >= 0 && dp[idx]) {
+        if (
+          pane.boardData.slotLabel !== dp[idx].slotLabel ||
+          pane.boardData.tag !== dp[idx].tag ||
+          pane.boardData.mainText !== dp[idx].mainText ||
+          pane.boardData.subText !== dp[idx].subText
+        ) {
+          pane.boardData.slotLabel = dp[idx].slotLabel;
+          pane.boardData.tag = dp[idx].tag;
+          pane.boardData.mainText = dp[idx].mainText;
+          pane.boardData.subText = dp[idx].subText;
+          changed = true;
+        }
+      }
+    });
+
+    if (changed) saveState();
+  }
+
   function applyLanguage() {
     const resolved = I18N.resolveLanguage(state.language);
     const sysLang = I18N.detectSystemLanguage();
     const pack = getLangPack();
 
     document.documentElement.lang = resolved;
+    syncDefaultTextsToLanguage();
 
     document.querySelectorAll('[data-i18n]').forEach((node) => {
       const key = node.dataset.i18n;

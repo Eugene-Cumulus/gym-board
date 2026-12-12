@@ -708,6 +708,7 @@ button {
   justify-content: center;
   padding: 36px 14px 16px;
   cursor: pointer;
+  touch-action: manipulation;
   position: relative;
 }
 

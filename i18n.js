@@ -126,7 +126,7 @@
       oledShiftToggle: 'OLED 번인 방지 미세 시프트 (3분 주기)',
       tipsTitle: '사용 팁 (미니멀 조작)',
       tipsHtml:
-        '• 상단 <strong>1 / 2 / 3 / 4</strong> 버튼으로 자유롭게 분할 수를 전환합니다.<br />• 타이머 블록은 <strong>화면을 터치</strong>하면 바로 시작/일시정지됩니다.<br />• 각 블록 우측 상단 <strong>↑ / ↓</strong> 버튼으로 위아래 순서를 바꿀 수 있습니다.<br />• 전광판 영역을 <strong>터치</strong>하면 개별 설정 및 프리셋 창이 열립니다.',
+        '• 상단 <strong>1 / 2 / 3 / 4</strong> 버튼으로 자유롭게 분할 수를 전환합니다.<br />• 타이머 블록은 <strong>화면을 터치</strong>하면 바로 시작/일시정지됩니다.<br />• 카운트다운 블록을 <strong>더블탭</strong>하면 설정된 원래 시간으로 초기화됩니다.<br />• 각 블록 우측 상단 <strong>↑ / ↓</strong> 버튼으로 위아래 순서를 바꿀 수 있습니다.<br />• 전광판 영역을 <strong>터치</strong>하면 개별 설정 및 프리셋 창이 열립니다.',
       backupTitle: 'JSON 백업 & 복원',
       backupDesc: '분할 레이아웃, 각 타이머 설정, 전광판 프리셋과 업로드 이미지를 JSON으로 백업/복원합니다.',
       exportJsonBtn: 'JSON 다운로드',
@@ -176,6 +176,7 @@
       toastJsonInvalid: '복원 실패: 올바른 JSON인지 확인해 주세요',
       toastJsonEmpty: '복원할 JSON 텍스트를 입력해 주세요',
       toastResetDone: '초기 설정으로 되돌렸습니다',
+      toastCountdownReset: '카운트다운 초기화 ({time})',
       confirmReset: '모든 분할 레이아웃, 타이머 설정, 전광판 프리셋을 초기값으로 되돌릴까요?',
 
       // Default 5 Presets
@@ -294,7 +295,7 @@
       oledShiftToggle: 'OLED Burn-in Micro Pixel Shift (Every 3m)',
       tipsTitle: 'Quick Gestures',
       tipsHtml:
-        '• Use <strong>1 / 2 / 3 / 4</strong> at the top to switch split layouts.<br />• <strong>Tap a timer block</strong> anywhere to Start / Pause.<br />• Use <strong>↑ / ↓</strong> to reorder blocks up or down.<br />• <strong>Tap a signboard</strong> to customize it or switch presets.',
+        '• Use <strong>1 / 2 / 3 / 4</strong> at the top to switch split layouts.<br />• <strong>Tap a timer block</strong> anywhere to Start / Pause.<br />• <strong>Double-tap a Countdown</strong> block to reset to its original time.<br />• Use <strong>↑ / ↓</strong> to reorder blocks up or down.<br />• <strong>Tap a signboard</strong> to customize it or switch presets.',
       backupTitle: 'JSON Backup & Restore',
       backupDesc: 'Export or restore all split layouts, timer settings, signboard presets, and images as JSON.',
       exportJsonBtn: 'Download JSON',
@@ -341,6 +342,7 @@
       toastJsonInvalid: 'Restore failed: invalid JSON format',
       toastJsonEmpty: 'Please paste JSON text first',
       toastResetDone: 'Reset to defaults',
+      toastCountdownReset: 'Countdown reset ({time})',
       confirmReset: 'Reset all split layouts, timer configs, and signboard presets to defaults?',
 
       defaultPresets: [
@@ -458,7 +460,7 @@
       oledShiftToggle: 'OLED焼き付き防止シフト（3分間隔）',
       tipsTitle: 'クイック操作ヒント',
       tipsHtml:
-        '• 上部の <strong>1 / 2 / 3 / 4</strong> で分割数を自由に切替できます。<br />• タイマーは<strong>画面タップ</strong>で開始/一時停止します。<br />• 各ブロック右上の <strong>↑ / ↓</strong> で上下を入れ替えできます。<br />• 電光掲示板を<strong>タップ</strong>すると個別編集＆プリセット選択が開きます。',
+        '• 上部の <strong>1 / 2 / 3 / 4</strong> で分割数を自由に切替できます。<br />• タイマーは<strong>画面タップ</strong>で開始/一時停止します。<br />• カウントダウンを<strong>ダブルタップ</strong>すると設定時間にリセットされます。<br />• 各ブロック右上の <strong>↑ / ↓</strong> で上下を入れ替えできます。<br />• 電光掲示板を<strong>タップ</strong>すると個別編集＆プリセット選択が開きます。',
       backupTitle: 'JSONバックアップ＆復元',
       backupDesc: '分割レイアウト、タイマー設定、電光掲示板プリセットと画像をJSONで保存・復元します。',
       exportJsonBtn: 'JSONダウンロード',
@@ -505,6 +507,7 @@
       toastJsonInvalid: '復元失敗：正しいJSON形式か確認してください',
       toastJsonEmpty: '復元するJSONテキストを入力してください',
       toastResetDone: '初期設定に戻しました',
+      toastCountdownReset: 'カウントダウンをリセット ({time})',
       confirmReset: 'すべてのレイアウト、タイマー設定、プリセットを初期状態に戻しますか？',
 
       defaultPresets: [
@@ -622,7 +625,7 @@
       oledShiftToggle: 'OLED 防烧屏微位移（每3分钟）',
       tipsTitle: '极简操作指南',
       tipsHtml:
-        '• 点击顶部 <strong>1 / 2 / 3 / 4</strong> 自由切换分屏数量。<br />• <strong>轻点计时器区域</strong>即可开始/暂停。<br />• 点击各模块右上角 <strong>↑ / ↓</strong> 自由上下换位。<br />• <strong>轻点电子看板</strong>即可独立编辑或切换预设。',
+        '• 点击顶部 <strong>1 / 2 / 3 / 4</strong> 自由切换分屏数量。<br />• <strong>轻点计时器区域</strong>即可开始/暂停。<br />• <strong>双击倒计时区域</strong>可立即重置为原始设定时间。<br />• 点击各模块右上角 <strong>↑ / ↓</strong> 自由上下换位。<br />• <strong>轻点电子看板</strong>即可独立编辑或切换预设。',
       backupTitle: 'JSON 备份与恢复',
       backupDesc: '将分屏布局、计时器配置、看板预设及图片导出或恢复为 JSON。',
       exportJsonBtn: '下载 JSON',
@@ -669,6 +672,7 @@
       toastJsonInvalid: '恢复失败：请检查 JSON 格式是否正确',
       toastJsonEmpty: '请先输入要恢复的 JSON 内容',
       toastResetDone: '已恢复默认设置',
+      toastCountdownReset: '倒计时已重置 ({time})',
       confirmReset: '确定将所有分屏布局、计时器和看板预设恢复为默认值吗？',
 
       defaultPresets: [
@@ -786,7 +790,7 @@
       oledShiftToggle: 'OLED बर्न-इन सुरक्षा शिफ्ट (हर 3 मिनट)',
       tipsTitle: 'त्वरित उपयोग टिप्स',
       tipsHtml:
-        '• ऊपर <strong>1 / 2 / 3 / 4</strong> से स्प्लिट लेआउट बदलें।<br />• टाइमर शुरू/रोकने के लिए <strong>ब्लॉक पर टैप</strong> करें।<br />• क्रम बदलने के लिए <strong>↑ / ↓</strong> दबाएं।<br />• प्रीसेट या टेक्स्ट बदलने के लिए <strong>साइनबोर्ड पर टैप</strong> करें।',
+        '• ऊपर <strong>1 / 2 / 3 / 4</strong> से स्प्लिट लेआउट बदलें।<br />• टाइमर शुरू/रोकने के लिए <strong>ब्लॉक पर टैप</strong> करें।<br />• मूल समय पर रीसेट करने के लिए काउंटडाउन पर <strong>डबल-टैप</strong> करें।<br />• क्रम बदलने के लिए <strong>↑ / ↓</strong> दबाएं।<br />• प्रीसेट या टेक्स्ट बदलने के लिए <strong>साइनबोर्ड पर टैप</strong> करें।',
       backupTitle: 'JSON बैकअप और रीस्टोर',
       backupDesc: 'सभी लेआउट, टाइमर सेटिंग्स और साइनबोर्ड प्रीसेट को JSON में बैकअप या रीस्टोर करें।',
       exportJsonBtn: 'JSON डाउनलोड',
@@ -833,6 +837,7 @@
       toastJsonInvalid: 'रीस्टोर विफल: सही JSON जांचें',
       toastJsonEmpty: 'कृपया पहले JSON टेक्स्ट पेस्ट करें',
       toastResetDone: 'डिफ़ॉल्ट सेटिंग्स पर रीसेट हुआ',
+      toastCountdownReset: 'काउंटडाउन रीसेट ({time})',
       confirmReset: 'क्या सभी लेआउट, टाइमर और साइनबोर्ड प्रीसेट रीसेट करें?',
 
       defaultPresets: [
@@ -864,6 +869,17 @@
     getPack(pref) {
       const lang = this.resolveLanguage(pref);
       return DICT[lang] || DICT.en;
+    },
+    findMatchingDefaultPresetIndex(mainText, subText) {
+      for (let l = 0; l < SUPPORTED_LANGS.length; l++) {
+        const list = DICT[SUPPORTED_LANGS[l]].defaultPresets;
+        for (let i = 0; i < list.length; i++) {
+          if (list[i].mainText === mainText && list[i].subText === subText) {
+            return i;
+          }
+        }
+      }
+      return -1;
     },
     t(pref, key, vars) {
       const pack = this.getPack(pref);
