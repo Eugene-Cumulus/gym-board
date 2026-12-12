@@ -184,7 +184,7 @@
       <div class="modal-body">
         <!-- 5 One-Touch Preset Selector Strip -->
         <div class="field">
-          <span>프리셋 선택 (터치하여 즉시 전환 / 아래에서 내용 편집)</span>
+          <span>프리셋 불러오기 (현재 선택한 전광판에만 개별 적용)</span>
           <div class="modal-preset-slots" id="modalPresetSlots" role="radiogroup" aria-label="전광판 프리셋 선택">
             <!-- Populated by app.js -->
           </div>
@@ -299,10 +299,14 @@
             </div>
           </div>
         </div>
+        <label class="toggle-row">
+          <span>수정한 내용을 선택한 프리셋 슬롯에도 함께 저장</span>
+          <input id="saveToPresetSlotToggle" type="checkbox" />
+        </label>
       </div>
       <div class="modal-footer">
         <button class="ctrl-btn ctrl-secondary" data-close-modal="boardEditorModal" type="button">닫기</button>
-        <button id="savePresetBtn" class="ctrl-btn ctrl-primary" type="button">저장 &amp; 적용</button>
+        <button id="savePresetBtn" class="ctrl-btn ctrl-primary" type="button">이 전광판에 적용</button>
       </div>
     </div>
   </div>

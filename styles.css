@@ -135,6 +135,7 @@ button {
 }
 
 .top-bar {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -142,8 +143,22 @@ button {
   min-height: calc(var(--safe-top) + 38px);
   padding: calc(var(--safe-top) + 4px) max(10px, var(--safe-right)) 5px max(10px, var(--safe-left));
   background: #000000;
-  border-bottom: 1px solid #2a313c;
+  border-bottom: none;
   flex-shrink: 0;
+}
+
+.top-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.28);
+  transform: scaleY(0.333);
+  transform-origin: bottom;
+  pointer-events: none;
+  z-index: 10;
 }
 
 .top-bar-left,
@@ -262,15 +277,30 @@ button {
 }
 
 /* ==========================================================================
-   Dynamic 1 ~ 4 Split Full-Bleed Pane Grid (Single 1px Hairline Divider Only)
+   Dynamic 1 ~ 4 Split Full-Bleed Pane Grid (Ultra-Fine 1/3px Hairline Divider)
    ========================================================================== */
 .pane-grid {
   flex: 1;
   min-height: 0;
   display: grid;
-  gap: 1px;
-  background: #2c3440;
+  gap: 0;
+  background: #000000;
   grid-template-columns: minmax(0, 1fr);
+}
+
+/* Portrait ultra-fine 1/3px horizontal divider between stacked panes */
+.pane-grid .pane:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+  transform: scaleY(0.333);
+  transform-origin: top;
+  pointer-events: none;
+  z-index: 12;
 }
 
 /* Portrait default splits */
@@ -310,6 +340,53 @@ button {
   .pane-grid[data-count="4"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Landscape ultra-fine 1/3px vertical / grid dividers */
+  .pane-grid[data-count="2"] .pane:not(:first-child)::before,
+  .pane-grid[data-count="3"] .pane:not(:first-child)::before {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: 1px;
+    height: auto;
+    transform: scaleX(0.333);
+    transform-origin: left;
+  }
+
+  .pane-grid[data-count="4"] .pane:nth-child(2)::before {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: 1px;
+    height: auto;
+    transform: scaleX(0.333);
+    transform-origin: left;
+  }
+
+  .pane-grid[data-count="4"] .pane:nth-child(4)::before {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    transform: scaleY(0.333);
+    transform-origin: top;
+  }
+
+  .pane-grid[data-count="4"] .pane:nth-child(4)::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.3);
+    transform: scaleX(0.333);
+    transform-origin: left;
+    pointer-events: none;
+    z-index: 12;
   }
 }
 
@@ -637,14 +714,14 @@ button {
   font-size: 10px;
 }
 
-/* Hairline Progress Bar at Bottom Edge */
+/* Whisper-thin Progress Bar at Bottom Edge (visible while active/paused) */
 .pane-progress-track {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.12);
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.08);
   pointer-events: none;
 }
 
@@ -802,8 +879,12 @@ button {
   50% { opacity: 0.68; transform: scale(0.985); }
 }
 
-.pane-board[data-effect="scan"]::after {
-  content: '';
+.pane-board .board-scanline {
+  display: none;
+}
+
+.pane-board[data-effect="scan"] .board-scanline {
+  display: block;
   position: absolute;
   left: 0;
   right: 0;

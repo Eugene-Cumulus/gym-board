@@ -498,7 +498,8 @@
           durationSec: 90,
           workSec: 20,
           restSec: 10,
-          rounds: 8
+          rounds: 8,
+          boardPresetIndex: 1
         },
         {
           id: 'pane-2',
@@ -507,7 +508,8 @@
           durationSec: 90,
           workSec: 20,
           restSec: 10,
-          rounds: 8
+          rounds: 8,
+          boardPresetIndex: 0
         },
         {
           id: 'pane-3',
@@ -516,7 +518,8 @@
           durationSec: 60,
           workSec: 20,
           restSec: 10,
-          rounds: 8
+          rounds: 8,
+          boardPresetIndex: 2
         },
         {
           id: 'pane-4',
@@ -525,7 +528,8 @@
           durationSec: 60,
           workSec: 20,
           restSec: 10,
-          rounds: 8
+          rounds: 8,
+          boardPresetIndex: 3
         }
       ],
       presets: [
@@ -657,26 +661,25 @@
     };
 
     if (Array.isArray(parsed.panes) && parsed.panes.length >= 4) {
-      merged.panes = parsed.panes.slice(0, 4).map((p, idx) => ({
-        ...defaults.panes[idx],
-        ...p,
-        id: p.id || defaults.panes[idx].id
-      }));
+      merged.panes = parsed.panes.slice(0, 4).map((p, idx) => {
+        const base = {
+          ...defaults.panes[idx],
+          ...p,
+          id: p.id || defaults.panes[idx].id
+        };
+        if (base.boardData && typeof base.boardData === 'object') {
+          base.boardData = normalizeBoardPreset(base.boardData, defaults.presets[idx % defaults.presets.length]);
+        }
+        return base;
+      });
     } else {
       merged.panes = defaults.panes;
     }
 
     if (Array.isArray(parsed.presets) && parsed.presets.length >= 5) {
-      merged.presets = parsed.presets.slice(0, 5).map((p, idx) => {
-        const base = { ...defaults.presets[idx], ...p };
-        if (!base.effect) {
-          base.effect = p.marquee ? 'marquee' : 'none';
-        }
-        if (!base.align) base.align = 'center';
-        if (!base.displayStyle) base.displayStyle = 'clean';
-        if (!base.dotAnimId) base.dotAnimId = defaults.presets[idx].dotAnimId;
-        return base;
-      });
+      merged.presets = parsed.presets.slice(0, 5).map((p, idx) =>
+        normalizeBoardPreset(p, defaults.presets[idx])
+      );
     } else {
       merged.presets = defaults.presets;
     }
@@ -685,7 +688,46 @@
       merged.activePresetIndex = 0;
     }
 
+    // Ensure every pane has its own independent boardData copy (migrating from old global activePresetIndex cleanly)
+    merged.panes.forEach((pane, idx) => {
+      if (!pane.boardData) {
+        const presetIdx = Number.isInteger(pane.boardPresetIndex)
+          ? Math.max(0, Math.min(merged.presets.length - 1, pane.boardPresetIndex))
+          : pane.type === 'board'
+            ? merged.activePresetIndex
+            : idx % merged.presets.length;
+        pane.boardPresetIndex = presetIdx;
+        pane.boardData = clonePreset(merged.presets[presetIdx]);
+      }
+    });
+
     return merged;
+  }
+
+  function normalizeBoardPreset(p, fallback) {
+    const base = { ...fallback, ...p };
+    if (!base.effect) {
+      base.effect = p && p.marquee ? 'marquee' : 'none';
+    }
+    if (!base.align) base.align = 'center';
+    if (!base.displayStyle) base.displayStyle = 'clean';
+    if (!base.dotAnimId) base.dotAnimId = fallback.dotAnimId || 'barbell-lift';
+    return base;
+  }
+
+  function clonePreset(preset) {
+    return JSON.parse(JSON.stringify(preset));
+  }
+
+  function getPaneBoardData(pane, idx = 0) {
+    if (!pane.boardData) {
+      const pIdx = Number.isInteger(pane.boardPresetIndex)
+        ? Math.max(0, Math.min(state.presets.length - 1, pane.boardPresetIndex))
+        : idx % state.presets.length;
+      pane.boardPresetIndex = pIdx;
+      pane.boardData = clonePreset(state.presets[pIdx]);
+    }
+    return pane.boardData;
   }
 
   let state = loadState();
@@ -736,7 +778,9 @@
 
     // Board Preset Selector & Editor Modal
     boardEditorModal: document.getElementById('boardEditorModal'),
+    boardEditorTitle: document.getElementById('boardEditorTitle'),
     modalPresetSlots: document.getElementById('modalPresetSlots'),
+    saveToPresetSlotToggle: document.getElementById('saveToPresetSlotToggle'),
     editSlotLabel: document.getElementById('editSlotLabel'),
     editTagText: document.getElementById('editTagText'),
     editMainText: document.getElementById('editMainText'),
@@ -1328,7 +1372,6 @@
     renderSplitButtons();
 
     const visiblePanes = state.panes.slice(0, state.paneCount);
-    const activePreset = state.presets[state.activePresetIndex] || state.presets[0];
 
     el.paneGrid.innerHTML = visiblePanes
       .map((pane, idx) => {
@@ -1336,24 +1379,26 @@
         const downDisabled = idx === visiblePanes.length - 1 ? 'disabled' : '';
 
         if (pane.type === 'board') {
-          const boardEffect = activePreset.effect || (activePreset.marquee ? 'marquee' : 'none');
+          const boardData = getPaneBoardData(pane, idx);
+          const boardEffect = boardData.effect || (boardData.marquee ? 'marquee' : 'none');
           return `
             <section
               class="pane pane-board"
               data-pane-id="${pane.id}"
               data-pane-index="${idx}"
               data-theme="${pane.theme || 'black'}"
-              data-accent="${activePreset.accent || 'amber'}"
-              data-size="${activePreset.fontSize || 'md'}"
-              data-align="${activePreset.align || 'center'}"
-              data-style="${activePreset.displayStyle || 'clean'}"
+              data-accent="${boardData.accent || 'amber'}"
+              data-size="${boardData.fontSize || 'md'}"
+              data-align="${boardData.align || 'center'}"
+              data-style="${boardData.displayStyle || 'clean'}"
               data-effect="${boardEffect}"
-              aria-label="전광판 보드"
+              aria-label="전광판 보드 #${idx + 1}"
             >
+              <div class="board-scanline" aria-hidden="true"></div>
               <div class="pane-bar">
                 <button class="pane-label-pill" data-action="open-board" type="button">
                   <span class="pane-live-dot is-amber"></span>
-                  <span>${escapeHTML(activePreset.tag || 'GYM BOARD')}</span>
+                  <span>${escapeHTML(boardData.tag || 'GYM BOARD')}</span>
                 </button>
                 <div class="pane-actions">
                   ${state.paneCount > 1 ? `<button class="pane-micro-btn" data-action="move-up" ${upDisabled} type="button" aria-label="위로 이동" title="위로 이동">↑</button>` : ''}
@@ -1362,14 +1407,14 @@
                 </div>
               </div>
 
-              <div class="pane-body" data-action="open-board" role="button" tabindex="0" aria-label="전광판 터치하여 프리셋 선택 및 편집">
+              <div class="pane-body" data-action="open-board" role="button" tabindex="0" aria-label="전광판 터치하여 개별 설정 및 프리셋 선택">
                 <div class="board-body-inner">
-                  <div class="board-visual">${renderPresetVisualHTML(activePreset)}</div>
+                  <div class="board-visual">${renderPresetVisualHTML(boardData)}</div>
                   <div class="board-copy">
                     <div class="board-main-wrap ${boardEffect === 'marquee' ? 'is-marquee' : ''}">
-                      <div class="board-main-text">${escapeHTML(activePreset.mainText || '')}</div>
+                      <div class="board-main-text">${escapeHTML(boardData.mainText || '')}</div>
                     </div>
-                    ${activePreset.subText ? `<div class="board-sub-text">${escapeHTML(activePreset.subText)}</div>` : ''}
+                    ${boardData.subText ? `<div class="board-sub-text">${escapeHTML(boardData.subText)}</div>` : ''}
                   </div>
                 </div>
                 <span class="board-tap-hint">TAP TO EDIT</span>
@@ -1448,7 +1493,7 @@
         } else if (action === 'toggle-timer') {
           togglePaneTimer(pane);
         } else if (action === 'open-board') {
-          openBoardEditorModal();
+          openBoardEditorModal(idx);
         }
       });
 
@@ -1480,7 +1525,8 @@
       digitsEl.classList.toggle('is-long-time', formatted.length >= 7);
       subDigitsEl.hidden = true;
       titleEl.textContent = 'COUNTDOWN';
-      progressTrackEl.hidden = false;
+      const isIdleFull = !rt.running && !rt.cdFinished && rt.cdRemainingMs >= rt.cdTotalMs;
+      progressTrackEl.hidden = isIdleFull;
 
       const pct = rt.cdTotalMs > 0 ? (rt.cdRemainingMs / rt.cdTotalMs) * 100 : 0;
       progressFillEl.style.width = `${Math.max(0, Math.min(100, pct))}%`;
@@ -1532,7 +1578,8 @@
       digitsEl.classList.toggle('is-long-time', formatted.length >= 7);
       subDigitsEl.hidden = true;
       titleEl.textContent = `ROUNDS ${rt.intRound}/${totalRounds}`;
-      progressTrackEl.hidden = false;
+      const isRoundsIdleFull = !rt.running && rt.intPhase === 'work' && rt.intRound === 1 && rt.intRemainingMs >= rt.intPhaseTotalMs;
+      progressTrackEl.hidden = isRoundsIdleFull;
 
       const pct = rt.intPhaseTotalMs > 0 ? (rt.intRemainingMs / rt.intPhaseTotalMs) * 100 : 0;
       progressFillEl.style.width = `${Math.max(0, Math.min(100, pct))}%`;
@@ -1737,6 +1784,12 @@
     pane.restSec = restSec;
     pane.rounds = rounds;
 
+    if (typeChanged && pane.type === 'board' && !pane.boardData) {
+      const defaultIdx = editingPaneIndex % state.presets.length;
+      pane.boardPresetIndex = defaultIdx;
+      pane.boardData = clonePreset(state.presets[defaultIdx]);
+    }
+
     if (typeChanged || timeChanged) {
       runtimeMap.set(pane.id, createRuntime(pane));
     }
@@ -1748,8 +1801,9 @@
   });
 
   /* ==========================================================================
-     MODAL 2: Unified Signboard Preset Selector & Editor Modal
+     MODAL 2: Independent Per-Pane Signboard Preset Selector & Editor Modal
      ========================================================================== */
+  let editingBoardPaneIndex = 0;
   let boardEditorDraft = {
     iconType: 'emoji',
     dotId: 'barbell',
@@ -1803,9 +1857,12 @@
   }
 
   function renderModalPresetSlots() {
+    const pane = state.panes[editingBoardPaneIndex];
+    const selectedSlotIdx = Number.isInteger(pane.boardPresetIndex) ? pane.boardPresetIndex : 0;
+
     el.modalPresetSlots.innerHTML = state.presets
       .map((item, idx) => {
-        const isActive = idx === state.activePresetIndex;
+        const isActive = idx === selectedSlotIdx;
         const slotColor = ACCENT_HEX[item.accent] || ACCENT_HEX.amber;
         return `
           <button
@@ -1826,33 +1883,36 @@
     el.modalPresetSlots.querySelectorAll('.slot-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.dataset.slotIndex);
-        state.activePresetIndex = idx;
+        const targetPane = state.panes[editingBoardPaneIndex];
+        targetPane.boardPresetIndex = idx;
+        targetPane.boardData = clonePreset(state.presets[idx]);
         saveState();
-        loadActivePresetIntoEditor();
+        loadPaneBoardIntoEditor();
         renderModalPresetSlots();
         renderPaneGrid();
       });
     });
   }
 
-  function loadActivePresetIntoEditor() {
-    const preset = state.presets[state.activePresetIndex] || state.presets[0];
-    el.editSlotLabel.value = preset.slotLabel || '';
-    el.editTagText.value = preset.tag || '';
-    el.editMainText.value = preset.mainText || '';
-    el.editSubText.value = preset.subText || '';
-    el.editAccentColor.value = preset.accent || 'amber';
-    el.editFontSize.value = preset.fontSize || 'md';
-    el.editTextAlign.value = preset.align || 'center';
-    el.editDisplayStyle.value = preset.displayStyle || 'clean';
-    el.editBoardEffect.value = preset.effect || (preset.marquee ? 'marquee' : 'none');
-    el.editEmojiInput.value = preset.emoji || '🔥';
+  function loadPaneBoardIntoEditor() {
+    const pane = state.panes[editingBoardPaneIndex];
+    const data = getPaneBoardData(pane, editingBoardPaneIndex);
+    el.editSlotLabel.value = data.slotLabel || '';
+    el.editTagText.value = data.tag || '';
+    el.editMainText.value = data.mainText || '';
+    el.editSubText.value = data.subText || '';
+    el.editAccentColor.value = data.accent || 'amber';
+    el.editFontSize.value = data.fontSize || 'md';
+    el.editTextAlign.value = data.align || 'center';
+    el.editDisplayStyle.value = data.displayStyle || 'clean';
+    el.editBoardEffect.value = data.effect || (data.marquee ? 'marquee' : 'none');
+    el.editEmojiInput.value = data.emoji || '🔥';
 
     boardEditorDraft = {
-      iconType: preset.iconType || 'emoji',
-      dotId: preset.dotId || 'barbell',
-      dotAnimId: preset.dotAnimId || 'barbell-lift',
-      imageData: preset.imageData || ''
+      iconType: data.iconType || 'emoji',
+      dotId: data.dotId || 'barbell',
+      dotAnimId: data.dotAnimId || 'barbell-lift',
+      imageData: data.imageData || ''
     };
     highlightBoardPickers();
   }
@@ -1887,9 +1947,12 @@
     }
   }
 
-  function openBoardEditorModal() {
+  function openBoardEditorModal(paneIndex = 0) {
+    editingBoardPaneIndex = paneIndex;
+    el.boardEditorTitle.textContent = `전광판 #${paneIndex + 1} 개별 설정 & 프리셋`;
+    el.saveToPresetSlotToggle.checked = false;
     renderModalPresetSlots();
-    loadActivePresetIntoEditor();
+    loadPaneBoardIntoEditor();
     openModal(el.boardEditorModal);
   }
 
@@ -1943,15 +2006,15 @@
   });
 
   el.savePresetBtn.addEventListener('click', () => {
-    const idx = state.activePresetIndex;
-    const current = state.presets[idx];
+    const pane = state.panes[editingBoardPaneIndex];
+    const current = getPaneBoardData(pane, editingBoardPaneIndex);
     const nextIconType =
       boardEditorDraft.iconType === 'image' && !boardEditorDraft.imageData ? 'emoji' : boardEditorDraft.iconType;
     const chosenEffect = el.editBoardEffect.value || 'none';
 
-    state.presets[idx] = {
+    const updatedData = {
       ...current,
-      slotLabel: el.editSlotLabel.value.trim() || `슬롯 ${idx + 1}`,
+      slotLabel: el.editSlotLabel.value.trim() || current.slotLabel || '커스텀',
       tag: el.editTagText.value.trim() || 'GYM BOARD',
       mainText: el.editMainText.value.trim() || '운동 진행 중',
       subText: el.editSubText.value.trim(),
@@ -1968,10 +2031,19 @@
       imageData: boardEditorDraft.imageData
     };
 
+    // Save independently to THIS signboard pane only
+    pane.boardData = updatedData;
+
+    // Optionally also update the selected preset template slot if user checked the toggle
+    if (el.saveToPresetSlotToggle.checked && Number.isInteger(pane.boardPresetIndex)) {
+      const slotIdx = Math.max(0, Math.min(state.presets.length - 1, pane.boardPresetIndex));
+      state.presets[slotIdx] = clonePreset(updatedData);
+    }
+
     saveState();
     renderPaneGrid();
     closeModal(el.boardEditorModal);
-    showToast('전광판 프리셋이 저장되었습니다');
+    showToast(`전광판 #${editingBoardPaneIndex + 1} 설정이 적용되었습니다`);
   });
 
   /* ==========================================================================
